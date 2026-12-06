@@ -28,7 +28,7 @@ export function createFeedbackController(ui) {
     container.className = "confetti-container";
     doc.body.appendChild(container);
 
-    const colors = ["#22d3ee", "#f97316", "#4ade80", "#f472b6", "#a78bfa", "#fbbf24"];
+    const colors = ["#0f5c5c", "#3fb8ad", "#c84b24", "#e09f3e", "#15803d", "#ec7d51"];
 
     for (let i = 0; i < 40; i++) {
       const piece = doc.createElement("div");

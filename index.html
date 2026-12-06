@@ -2,29 +2,29 @@
 <html lang="pt-BR" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Primary SEO Meta Tags -->
   <title>Lexis AI — Reconhecimento de Língua de Sinais em Tempo Real no Navegador</title>
   <meta name="title" content="Lexis AI — Reconhecimento de Língua de Sinais em Tempo Real no Navegador">
-  <meta name="description" content="Lexis AI reconhece o alfabeto manual de Libras em tempo real usando a câmera do navegador. Sem servidores, sem instalação — 100% privado e gratuito.">
-  <meta name="keywords" content="Lexis AI, Libras, língua de sinais, reconhecimento de sinais, acessibilidade, sign language, ASL, MediaPipe, inteligência artificial, reconhecimento de gestos, alfabeto manual, inclusão digital">
+  <meta name="description" content="Lexis AI reconhece Libras e ASL em tempo real no navegador, com tradução Texto/Voz para Libras, modo prática, números, sinais e uso offline. 100% privado e gratuito.">
+  <meta name="keywords" content="Lexis AI, Libras, língua de sinais, reconhecimento de sinais, acessibilidade, sign language, ASL, BSL, MediaPipe, inteligência artificial, reconhecimento de gestos, alfabeto manual, inclusão digital">
   <meta name="author" content="Cleisson Barbosa">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="theme-color" content="#0e7490">
+  <meta name="theme-color" content="#0f5c5c">
   <meta name="color-scheme" content="light dark">
   <meta name="application-name" content="Lexis AI">
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://cleissonbarbosa.github.io/lexis-ai/">
 
-  <!-- Open Graph / Facebook -->
+  <!-- Open Graph / Facebook (PNG 1200x630 for social crawler compatibility) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cleissonbarbosa.github.io/lexis-ai/">
   <meta property="og:title" content="Lexis AI — Reconhecimento de Língua de Sinais em Tempo Real">
-  <meta property="og:description" content="Reconheça o alfabeto manual de Libras em tempo real usando apenas a câmera do navegador. Sem servidores, 100% privado e gratuito.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/cleissonbarbosa/lexis-ai/main/assets/img/logo.svg">
+  <meta property="og:description" content="Reconheça Libras e ASL em tempo real no navegador, traduza texto/voz para Libras e pratique com dicas ao vivo. Sem servidores, 100% privado e gratuito.">
+  <meta property="og:image" content="https://cleissonbarbosa.github.io/lexis-ai/assets/img/og-card.png">
   <meta property="og:image:alt" content="Lexis AI — Reconhecimento de Língua de Sinais">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -36,8 +36,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://cleissonbarbosa.github.io/lexis-ai/">
   <meta name="twitter:title" content="Lexis AI — Reconhecimento de Língua de Sinais em Tempo Real">
-  <meta name="twitter:description" content="Reconheça o alfabeto manual de Libras em tempo real usando apenas a câmera do navegador. Sem servidores, 100% privado e gratuito.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/cleissonbarbosa/lexis-ai/main/assets/img/logo.svg">
+  <meta name="twitter:description" content="Reconheça Libras e ASL em tempo real no navegador, traduza texto/voz para Libras e pratique com dicas ao vivo. Sem servidores, 100% privado e gratuito.">
+  <meta name="twitter:image" content="https://cleissonbarbosa.github.io/lexis-ai/assets/img/og-card.png">
   <meta name="twitter:image:alt" content="Lexis AI — Reconhecimento de Língua de Sinais">
 
   <!-- PWA / Mobile -->
@@ -46,24 +46,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Lexis AI">
-  <link rel="apple-touch-icon" href="./assets/img/logo-hand-only.svg">
+  <link rel="apple-touch-icon" href="./assets/img/logo-192.png">
 
   <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/img/logo-192.png">
 
-  <!-- Preconnect & Fonts -->
+  <!-- Preconnect & Distinctive Editorial Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
-  <!-- Critical font (Sora - primary UI) -->
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Primary Display (Fraunces) + Humanist UI (Plus Jakarta Sans) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Non-critical fonts (deferred loading) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>
+  <!-- Non-critical monospace & multilingual script fonts (deferred) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="./assets/css/main.css">
@@ -73,7 +74,7 @@
     "@type": "WebApplication",
     "name": "Lexis AI",
     "url": "https://cleissonbarbosa.github.io/lexis-ai/",
-    "description": "Reconhecimento de língua de sinais em tempo real, totalmente no navegador. Utiliza MediaPipe Hands para detectar o alfabeto manual de Libras sem enviar dados a servidores.",
+    "description": "Reconhecimento de língua de sinais em tempo real, totalmente no navegador, com tradução Texto/Voz para Libras e modo prática interativo.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires a modern browser with WebRTC and WebGL support",
@@ -87,9 +88,9 @@
       "name": "Cleisson Barbosa",
       "url": "https://github.com/cleissonbarbosa"
     },
-    "image": "https://raw.githubusercontent.com/cleissonbarbosa/lexis-ai/main/assets/img/logo.svg",
-    "screenshot": "https://raw.githubusercontent.com/cleissonbarbosa/lexis-ai/main/assets/img/logo.svg",
-    "inLanguage": ["pt-BR", "en", "ja", "zh", "ur"],
+    "image": "https://cleissonbarbosa.github.io/lexis-ai/assets/img/og-card.png",
+    "screenshot": "https://cleissonbarbosa.github.io/lexis-ai/assets/img/og-card.png",
+    "inLanguage": ["pt-BR", "en", "pt-PT", "ja", "zh-CN", "ur"],
     "isAccessibleForFree": true,
     "keywords": "Libras, língua de sinais, reconhecimento de gestos, acessibilidade, sign language, ASL, MediaPipe",
     "license": "https://github.com/cleissonbarbosa/lexis-ai/blob/main/LICENSE",
@@ -102,126 +103,420 @@
   </script>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Pular para o conteúdo principal</a>
+
   <div id="loadingOverlay" aria-live="polite">
-    <div class="loading-logo">Lexis<span> AI</span></div>
-    <p class="loading-subtitle" id="loadingSubtitle">Reconhecimento de língua de sinais em tempo real</p>
-    <div class="loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div class="loading-fill" id="loadFill"></div>
+    <div class="loading-inner">
+      <div class="loading-logo">Lexis<span> AI</span></div>
+      <p class="loading-subtitle" id="loadingSubtitle">Preparando o reconhecimento de sinais no seu navegador</p>
+      <div class="loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="loading-fill" id="loadFill"></div>
+      </div>
+      <p class="loading-status" id="loadStatus">Preparando o ambiente...</p>
     </div>
-    <p class="loading-status" id="loadStatus">Inicializando...</p>
   </div>
 
   <header class="site-header">
     <div class="brand">
-      <img class="brand-icon" src="./assets/img/logo-hand-only.svg" alt="Lexis AI — Reconhecimento de língua de sinais" width="60" height="52" fetchpriority="high">
-      <img class="brand-icon-dark" src="./assets/img/logo-hand-only-dark-mode.svg" alt="Lexis AI — Reconhecimento de língua de sinais" width="60" height="52" fetchpriority="low">
-      <div>
-        <h1 class="brand-name">Lexis AI</h1>
-        <p class="brand-tagline" id="brandTagline">Língua de sinais em tempo real</p>
+      <img class="brand-icon" src="./assets/img/logo-hand-only.svg" alt="Lexis AI" width="44" height="38" fetchpriority="high">
+      <img class="brand-icon-dark" src="./assets/img/logo-hand-only-dark-mode.svg" alt="Lexis AI" width="44" height="38" fetchpriority="low">
+      <div class="brand-copy">
+        <h1 class="brand-name">Lexis<span class="brand-accent"> AI</span></h1>
+        <p class="brand-tagline" id="brandTagline">Estúdio de língua de sinais no navegador</p>
       </div>
     </div>
-    <div class="top-badges">
-      <button class="icon-btn" id="btnThemeToggle" title="Alternar tema" aria-label="Alternar tema claro/escuro"><i data-lucide="moon" class="lucide-icon"></i></button>
-      <button class="icon-btn badge-settings" id="btnSettings" title="Configurações" aria-label="Abrir configurações"><i data-lucide="settings" class="lucide-icon"></i></button>
+
+    <div class="header-actions">
+      <span class="privacy-chip" aria-hidden="true">
+        <i data-lucide="shield-check" class="lucide-icon"></i>
+        <span>100% local</span>
+      </span>
+      <button class="icon-btn" id="btnThemeToggle" title="Alternar tema" aria-label="Alternar tema claro/escuro">
+        <i data-lucide="moon" class="lucide-icon"></i>
+      </button>
+      <button class="icon-btn badge-settings" id="btnSettings" title="Configurações" aria-label="Abrir configurações">
+        <i data-lucide="sliders-horizontal" class="lucide-icon"></i>
+      </button>
     </div>
   </header>
 
-  <main class="layout">
+  <main class="layout" id="mainContent">
     <section class="left-col">
-      <article class="card camera-card reveal" style="--delay: 0.05s">
-        <div class="card-head">
-          <h2 id="cameraCardTitle">Câmera e Detecção</h2>
-          <p id="cameraCardSubtitle">Posicione a mão no centro e mantenha o sinal estável por 1.5s.</p>
-        </div>
+      <article class="studio-stage camera-card reveal reveal-1">
+        <!-- Main Feature Navigation Tabs -->
+        <nav class="app-tabs" role="tablist" aria-label="Modos do aplicativo">
+          <button type="button" class="app-tab active" role="tab" aria-selected="true" id="tabRecognize" data-tab="recognize">
+            <i data-lucide="camera" class="lucide-icon"></i>
+            <span id="tabRecognizeText">Reconhecer</span>
+          </button>
+          <button type="button" class="app-tab" role="tab" aria-selected="false" id="tabTranslate" data-tab="translate">
+            <i data-lucide="hand" class="lucide-icon"></i>
+            <span id="tabTranslateText">Texto → Libras</span>
+          </button>
+          <button type="button" class="app-tab" role="tab" aria-selected="false" id="tabPractice" data-tab="practice">
+            <i data-lucide="graduation-cap" class="lucide-icon"></i>
+            <span id="tabPracticeText">Praticar</span>
+          </button>
+          <button type="button" class="app-tab" role="tab" aria-selected="false" id="tabConversation" data-tab="conversation">
+            <i data-lucide="messages-square" class="lucide-icon"></i>
+            <span id="tabConversationText">Conversa</span>
+          </button>
+        </nav>
 
-        <div class="mode-switcher">
-          <label class="selector-field" for="signLanguageSelect">
-            <span id="signLanguageLabel">Língua de sinais ativa</span>
-            <select id="signLanguageSelect" class="select-input" aria-label="Selecionar língua de sinais"></select>
-          </label>
-          <p class="mode-note" id="modeNote"></p>
-        </div>
-
-        <div class="camera-wrapper" id="cameraWrapper">
-          <div class="camera-placeholder" id="placeholder">
-            <div class="camera-placeholder-icon" aria-hidden="true"><i data-lucide="camera" class="lucide-icon lucide-xl"></i></div>
-            <p id="cameraPlaceholderText">Clique em <strong>Iniciar câmera</strong> para começar o reconhecimento.</p>
-          </div>
-
-          <video id="videoEl" autoplay muted playsinline aria-label="Feed da câmera para reconhecimento de sinais"></video>
-          <canvas id="canvasEl" aria-label="Sobreposição de detecção de mãos"></canvas>
-
-          <div class="cam-overlay">
-            <div class="status-pill">
-              <span class="dot" id="statusDot"></span>
-              <span id="statusText">Aguardando</span>
+        <!-- Camera & Recognition Section (shared between Recognize and Practice tabs) -->
+        <div id="cameraSection">
+          <div class="stage-header">
+            <div class="stage-heading">
+              <h2 id="cameraCardTitle">Câmera e Detecção</h2>
+              <p id="cameraCardSubtitle">Centralize a mão no quadro e mantenha o sinal firme por 1.5s.</p>
             </div>
-            <div class="status-pill" id="fpsDisplay" hidden>
-              <span id="fpsText">-- fps</span>
-            </div>
-          </div>
-
-          <div class="detected-display" id="detectedDisplay" hidden>
-            <div class="detected-letter" id="detectedLetter">?</div>
-            <div class="detected-word" id="detectedWord">Sem detecção</div>
-            <div class="confidence-bar" aria-hidden="true">
-              <div class="confidence-fill" id="confFill"></div>
-            </div>
-            <div class="candidates-panel" id="candidatesPanel" hidden>
-              <div class="candidates-list" id="candidatesList"></div>
-            </div>
-            <div class="hold-row">
-              <span id="holdLabel">Segure para auto-adicionar</span>
-              <div class="hold-track"><div class="hold-fill" id="holdFill"></div></div>
+            <div class="recognition-submodes" id="recognitionSubmodes" role="group" aria-label="Tipo de reconhecimento">
+              <button type="button" class="submode-pill active" id="btnModeAlphabet" data-rec-mode="alphabet">Alfabeto A-Z</button>
+              <button type="button" class="submode-pill" id="btnModeNumbers" data-rec-mode="numbers">Números 0-9</button>
+              <button type="button" class="submode-pill" id="btnModeWords" data-rec-mode="words">Sinais</button>
             </div>
           </div>
-        </div>
 
-        <div class="fullscreen-bar">
-          <span style="font-weight:700; font-size:0.95rem;" id="fullscreenTitle">Modo Tela Cheia</span>
-          <button class="btn btn-small" id="btnExitFullscreen"><span class="btn-icon"><i data-lucide="x" class="lucide-icon"></i></span> Sair</button>
-        </div>
-
-        <div class="controls" role="group" id="controlsGroup" aria-label="Controles de reconhecimento">
-          <button class="btn btn-primary" id="btnStart"><span class="btn-icon"><i data-lucide="play" class="lucide-icon"></i></span> Iniciar câmera</button>
-          <button class="btn btn-video-upload" id="btnVideoUpload" title="Detectar sinais em vídeo"><span class="btn-icon"><i data-lucide="film" class="lucide-icon"></i></span> <span id="btnVideoUploadText">Vídeo</span></button>
-          <input type="file" id="videoFileInput" accept="video/*" hidden>
-          <button class="btn" id="btnAdd" disabled><span class="btn-icon"><i data-lucide="plus" class="lucide-icon"></i></span> Adicionar letra</button>
-          <button class="btn" id="btnBackspace" disabled><span class="btn-icon"><i data-lucide="delete" class="lucide-icon"></i></span> Apagar</button>
-          <button class="btn" id="btnSpace" disabled><span class="btn-icon"><i data-lucide="space" class="lucide-icon"></i></span> Espaço</button>
-          <button class="btn btn-danger" id="btnClear" disabled><span class="btn-icon"><i data-lucide="trash-2" class="lucide-icon"></i></span> Limpar</button>
-          <button class="btn btn-accent" id="btnFullscreen" title="Tela cheia"><span class="btn-icon"><i data-lucide="maximize" class="lucide-icon"></i></span> Tela cheia</button>
-        </div>
-
-        <div class="sentence-box">
-          <div class="sentence-head">
-            <span id="sentenceTitle">Palavra / Frase formada</span>
-            <span id="sentenceCount">0 caracteres</span>
+          <div class="mode-switcher">
+            <label class="selector-field" for="signLanguageSelect">
+              <span id="signLanguageLabel">Língua de sinais ativa</span>
+              <select id="signLanguageSelect" class="select-input" aria-label="Selecionar língua de sinais"></select>
+            </label>
+            <p class="mode-note" id="modeNote"></p>
           </div>
-          <p class="sentence-text" id="sentenceText" aria-live="polite"><span class="cursor"></span></p>
-          <div class="sentence-actions">
-            <button class="btn btn-small btn-success" id="btnCopy" disabled><span class="btn-icon"><i data-lucide="clipboard" class="lucide-icon"></i></span> <span id="btnCopyText">Copiar</span></button>
-            <button class="btn btn-small" id="btnSpeak" disabled><span class="btn-icon"><i data-lucide="volume-2" class="lucide-icon"></i></span> <span id="btnSpeakText">Falar</span></button>
-            <button class="btn btn-small btn-accent" id="btnExportImg" disabled><span class="btn-icon"><i data-lucide="image" class="lucide-icon"></i></span> <span id="btnExportImgText">Exportar imagem</span></button>
+
+          <!-- Practice Challenge Banner (visible in Practice tab) -->
+          <div class="practice-panel" id="practicePanel" hidden>
+            <div class="practice-header">
+              <div class="practice-mode-switch">
+                <button type="button" class="submode-pill active" id="btnPracticeModeLetters">Alfabeto</button>
+                <button type="button" class="submode-pill" id="btnPracticeModeWords">Palavras</button>
+              </div>
+              <div class="practice-scores">
+                <span class="practice-badge"><span id="practiceScoreLabel">Pontos</span> <strong id="practiceScoreValue">0</strong></span>
+                <span class="practice-badge streak"><i data-lucide="flame" class="lucide-icon"></i> <span id="practiceStreakLabel">Sequência</span> <strong id="practiceStreakValue">0</strong></span>
+              </div>
+            </div>
+
+            <div class="practice-word-track" id="practiceWordTrack" hidden></div>
+
+            <div class="practice-body">
+              <div class="practice-target-box">
+                <div class="practice-target-letter" id="practiceTargetLetter">A</div>
+                <div class="hold-track practice-hold-track">
+                  <div class="hold-fill" id="practiceProgressFill"></div>
+                </div>
+              </div>
+              <div class="practice-hint-box" id="practiceHintBox"></div>
+            </div>
+
+            <p class="practice-coaching" id="practiceCoaching">Ligue a câmera e faça o sinal exibido acima.</p>
+
+            <div class="practice-actions">
+              <label class="practice-hint-toggle">
+                <input type="checkbox" id="practiceHintToggle" checked>
+                <span id="practiceShowHintLabel">Mostrar dica visual</span>
+              </label>
+              <button type="button" class="btn btn-ghost btn-small" id="btnPracticeSkip">Pular</button>
+            </div>
           </div>
-          <p class="hint" id="shortcutHint">Atalhos: <kbd>Enter</kbd> iniciar/parar, <kbd>+</kbd> adicionar, <kbd>Backspace</kbd> apagar.</p>
+
+          <!-- Camera Viewfinder -->
+          <div class="camera-wrapper" id="cameraWrapper">
+            <div class="camera-placeholder" id="placeholder">
+              <div class="camera-placeholder-mark" aria-hidden="true">
+                <i data-lucide="aperture" class="lucide-icon lucide-lg"></i>
+              </div>
+              <p id="cameraPlaceholderText">Clique em <strong>Iniciar câmera</strong> para começar — ou arraste um vídeo aqui.</p>
+            </div>
+
+            <video id="videoEl" class="mirrored" autoplay muted playsinline aria-label="Feed da câmera para reconhecimento de sinais"></video>
+            <canvas id="canvasEl" class="mirrored" aria-label="Sobreposição de detecção de mãos"></canvas>
+
+            <div class="cam-overlay">
+              <div class="status-pill">
+                <span class="dot" id="statusDot"></span>
+                <span id="statusText">Câmera pronta</span>
+              </div>
+              <div class="cam-overlay-right">
+                <div class="status-pill" id="fpsDisplay" hidden>
+                  <span id="fpsText">-- fps</span>
+                </div>
+                <button type="button" class="cam-mini-btn" id="btnSwitchCamera" title="Trocar câmera" aria-label="Trocar câmera" hidden>
+                  <i data-lucide="switch-camera" class="lucide-icon"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Compact Horizontal Live HUD (keeps the hand clear in center) -->
+            <div class="detected-display" id="detectedDisplay" hidden>
+              <div class="detected-main">
+                <div class="detected-letter" id="detectedLetter">?</div>
+                <div class="detected-meta">
+                  <div class="detected-word" id="detectedWord">Mostre um sinal</div>
+                  <div class="confidence-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confProgressBar">
+                    <div class="confidence-fill" id="confFill"></div>
+                  </div>
+                  <div class="hold-row">
+                    <span id="holdLabel">Mantenha firme para adicionar</span>
+                    <div class="hold-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="holdProgressBar">
+                      <div class="hold-fill" id="holdFill"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="candidates-panel" id="candidatesPanel" hidden>
+                <div class="candidates-list" id="candidatesList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Playback Controls Bar (shown only during Video Detection mode) -->
+          <div class="video-controls-bar" id="videoControlsBar" hidden>
+            <button type="button" class="btn btn-small" id="btnVideoPlayPause" aria-label="Pausar/Reproduzir">
+              <i data-lucide="pause" class="lucide-icon"></i>
+            </button>
+            <button type="button" class="btn btn-small" id="btnVideoStepFrame" title="Avançar 1 frame" aria-label="Avançar 1 frame">
+              <i data-lucide="skip-forward" class="lucide-icon"></i>
+            </button>
+            <input type="range" id="videoSeek" class="video-seek" min="0" max="100" step="0.05" value="0" aria-label="Linha do tempo do vídeo">
+            <span class="video-time" id="videoTimeDisplay">00:00 / 00:00</span>
+            <select id="videoSpeedSelect" class="select-input select-compact" aria-label="Velocidade do vídeo">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.5">1.5x</option>
+            </select>
+            <button type="button" class="btn btn-small" id="btnVideoExportSrt">SRT</button>
+            <button type="button" class="btn btn-small" id="btnVideoExportJson">JSON</button>
+          </div>
+
+          <div class="fullscreen-bar">
+            <span class="fullscreen-title" id="fullscreenTitle">Modo Tela Cheia</span>
+            <button class="btn btn-small" id="btnExitFullscreen">
+              <span class="btn-icon"><i data-lucide="x" class="lucide-icon"></i></span> Sair
+            </button>
+          </div>
+
+          <!-- Focused Stage Controls (3 primary camera actions — no button wall!) -->
+          <div class="controls" role="group" id="controlsGroup" aria-label="Controles de reconhecimento">
+            <button class="btn btn-primary" id="btnStart">
+              <span class="btn-icon"><i data-lucide="play" class="lucide-icon"></i></span> Iniciar câmera
+            </button>
+            <button class="btn btn-secondary btn-video-upload" id="btnVideoUpload" title="Detectar sinais em vídeo">
+              <span class="btn-icon"><i data-lucide="film" class="lucide-icon"></i></span>
+              <span id="btnVideoUploadText">Vídeo</span>
+            </button>
+            <input type="file" id="videoFileInput" accept="video/*" hidden>
+            <button class="btn btn-ghost" id="btnFullscreen" title="Tela cheia">
+              <span class="btn-icon"><i data-lucide="maximize" class="lucide-icon"></i></span> Tela cheia
+            </button>
+          </div>
+
+          <!-- Editorial Sentence Composer -->
+          <div class="sentence-box" id="sentenceBox">
+            <div class="sentence-head">
+              <span id="sentenceTitle">Sua frase</span>
+              <div class="sentence-head-right">
+                <span id="sentenceCount">0 caracteres</span>
+                <button type="button" class="text-action-danger" id="btnClear" disabled>
+                  <span class="btn-icon"><i data-lucide="trash-2" class="lucide-icon"></i></span> Limpar
+                </button>
+              </div>
+            </div>
+
+            <!-- Tactile Compose Strip (manual sign input controls right next to the editor) -->
+            <div class="compose-strip" role="group" aria-label="Edição rápida da frase">
+              <button class="btn btn-small btn-compose" id="btnAdd" disabled>
+                <span class="btn-icon"><i data-lucide="plus" class="lucide-icon"></i></span> Adicionar sinal
+              </button>
+              <button class="btn btn-small btn-compose" id="btnSpace" disabled>
+                <span class="btn-icon"><i data-lucide="space" class="lucide-icon"></i></span> Espaço
+              </button>
+              <button class="btn btn-small btn-compose" id="btnBackspace" disabled>
+                <span class="btn-icon"><i data-lucide="delete" class="lucide-icon"></i></span> Apagar
+              </button>
+              <button class="btn btn-small btn-compose" id="btnUndo" disabled title="Desfazer (Ctrl+Z)">
+                <span class="btn-icon"><i data-lucide="undo-2" class="lucide-icon"></i></span>
+                <span id="btnUndoText">Desfazer</span>
+              </button>
+            </div>
+
+            <!-- Word Autocomplete / Spell-Correction Bar -->
+            <div class="suggestions-bar" id="suggestionsBar" hidden aria-label="Sugestões de palavras"></div>
+
+            <textarea id="sentenceInput" class="sentence-input" rows="2" placeholder="Os sinais reconhecidos vão formando sua frase aqui — ou edite direto pelo teclado." aria-label="Palavra ou frase formada" aria-live="polite" spellcheck="false"></textarea>
+
+            <!-- Focused Output Bar + Progressive Disclosure Menu -->
+            <div class="sentence-actions">
+              <button class="btn btn-small btn-primary-soft" id="btnSpeak" disabled>
+                <span class="btn-icon"><i data-lucide="volume-2" class="lucide-icon"></i></span>
+                <span id="btnSpeakText">Falar</span>
+              </button>
+              <button class="btn btn-small" id="btnCopy" disabled>
+                <span class="btn-icon"><i data-lucide="clipboard" class="lucide-icon"></i></span>
+                <span id="btnCopyText">Copiar</span>
+              </button>
+              <button class="btn btn-small" id="btnGiantDisplay" disabled>
+                <span class="btn-icon"><i data-lucide="maximize-2" class="lucide-icon"></i></span>
+                <span id="btnGiantDisplayText">Tela Gigante</span>
+              </button>
+
+              <details class="action-menu" id="exportActionMenu">
+                <summary class="btn btn-small btn-ghost action-menu-trigger">
+                  <span class="btn-icon"><i data-lucide="share" class="lucide-icon"></i></span>
+                  <span>Exportar &amp; Salvar</span>
+                  <i data-lucide="chevron-down" class="lucide-icon chevron-icon"></i>
+                </summary>
+                <div class="action-menu-panel">
+                  <button class="menu-item" id="btnSavePhrase" disabled>
+                    <i data-lucide="bookmark" class="lucide-icon"></i>
+                    <span id="btnSavePhraseText">Salvar frase</span>
+                  </button>
+                  <button class="menu-item" id="btnExportBilingual" disabled>
+                    <i data-lucide="sparkles" class="lucide-icon"></i>
+                    <span id="btnExportBilingualText">Cartão Bilíngue (Libras)</span>
+                  </button>
+                  <button class="menu-item" id="btnExportImg" disabled>
+                    <i data-lucide="image" class="lucide-icon"></i>
+                    <span id="btnExportImgText">Exportar imagem PNG</span>
+                  </button>
+                  <button class="menu-item" id="btnExportTxt" disabled>
+                    <i data-lucide="file-text" class="lucide-icon"></i>
+                    <span id="btnExportTxtText">Baixar TXT</span>
+                  </button>
+                  <button class="menu-item" id="btnShare" disabled>
+                    <i data-lucide="share-2" class="lucide-icon"></i>
+                    <span id="btnShareText">Compartilhar</span>
+                  </button>
+                </div>
+              </details>
+            </div>
+
+            <!-- Saved Phrases Quick Access -->
+            <div class="saved-phrases-box" id="savedPhrasesBox" hidden>
+              <span class="saved-phrases-title" id="savedPhrasesTitle">Frases salvas</span>
+              <div class="saved-phrases-row" id="savedPhrasesRow"></div>
+            </div>
+
+            <p class="hint" id="shortcutHint">Atalhos: <kbd>Enter</kbd> câmera · <kbd>+</kbd> adicionar · <kbd>Backspace</kbd> apagar · <kbd>Ctrl+Z</kbd> desfazer</p>
+          </div>
+        </div>
+
+        <!-- Reverse Translator Section (Text / Voice -> Libras) -->
+        <div id="translatePanel" class="feature-panel" hidden>
+          <div class="stage-heading panel-intro">
+            <h2 id="reverseTitle">Texto ou Voz → Libras</h2>
+            <p id="reverseSubtitle">Escreva ou dite uma frase para acompanhar letra por letra no alfabeto manual.</p>
+          </div>
+
+          <div class="reverse-input-row">
+            <input type="text" id="reverseInput" class="text-input" placeholder="Escreva algo para ver em Libras (ex.: BOM DIA)..." autocomplete="off">
+            <button type="button" class="btn btn-primary" id="btnReverseVoice" title="Entrada por voz">
+              <span class="btn-icon"><i data-lucide="mic" class="lucide-icon"></i></span>
+              <span id="btnReverseVoiceText">Falar</span>
+            </button>
+          </div>
+
+          <div class="reverse-stage" id="reverseStage">
+            <div class="reverse-active-letter" id="reverseActiveLetter">—</div>
+            <div class="reverse-active-visual" id="reverseActiveVisual"></div>
+            <p class="reverse-active-desc" id="reverseActiveDesc">Digite ou fale acima para animar os sinais.</p>
+          </div>
+
+          <div class="reverse-controls">
+            <button type="button" class="btn btn-small" id="btnReversePrev" aria-label="Anterior">
+              <i data-lucide="skip-back" class="lucide-icon"></i>
+            </button>
+            <button type="button" class="btn btn-primary btn-small" id="btnReversePlay">Reproduzir</button>
+            <button type="button" class="btn btn-small" id="btnReverseNext" aria-label="Próximo">
+              <i data-lucide="skip-forward" class="lucide-icon"></i>
+            </button>
+            <select id="reverseSpeed" class="select-input select-compact" aria-label="Velocidade">
+              <option value="1400">0.6x · Lento</option>
+              <option value="900" selected>1.0x · Normal</option>
+              <option value="550">1.6x · Rápido</option>
+            </select>
+            <label class="reverse-loop-label">
+              <input type="checkbox" id="reverseLoop">
+              <span id="reverseLoopLabel">Repetir</span>
+            </label>
+          </div>
+
+          <div class="reverse-strip" id="reverseStrip"></div>
+        </div>
+
+        <!-- Face-to-Face Conversation Section -->
+        <div id="conversationPanel" class="feature-panel" hidden>
+          <div class="stage-heading panel-intro">
+            <h2 id="conversationTitle">Conversa Presencial</h2>
+            <p id="conversationSubtitle">Alterne entre o que você sinaliza na câmera e respostas digitadas para exibir em Libras.</p>
+          </div>
+
+          <div class="conv-toolbar">
+            <button type="button" class="btn btn-primary btn-small" id="btnConvAddSigned">
+              <span class="btn-icon"><i data-lucide="send" class="lucide-icon"></i></span>
+              <span id="btnConvAddSignedText">Enviar frase sinalizada</span>
+            </button>
+          </div>
+
+          <div class="conversation-list" id="conversationList">
+            <p class="muted conversation-empty">Comece uma conversa — sinalize pela câmera ou escreva uma resposta abaixo.</p>
+          </div>
+
+          <div class="conv-reply-row">
+            <input type="text" id="convReplyInput" class="text-input" placeholder="Escreva uma resposta para mostrar em Libras...">
+            <button type="button" class="btn btn-accent" id="btnConvSendReply">
+              <span class="btn-icon"><i data-lucide="hand" class="lucide-icon"></i></span>
+              <span id="btnConvSendReplyText">Mostrar em Libras</span>
+            </button>
+          </div>
         </div>
       </article>
     </section>
 
+    <!-- Asymmetric Editorial Sidebar (Breaks 4-identical-cards pattern) -->
     <aside class="right-col">
-      <article class="card reveal" style="--delay: 0.1s">
-        <div class="panel-title" id="panelStatsTitle">Estatísticas</div>
-        <div class="stats-row">
+      <!-- Primary Reference Showcase -->
+      <article class="side-panel side-panel-featured reveal reveal-2">
+        <div class="panel-title" id="panelReferenceTitle">Referência de Sinais</div>
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+        <div class="reference-card" id="referenceCard" hidden>
+          <div class="ref-visual-col">
+            <span class="ref-emoji" id="refEmoji">✊</span>
+          </div>
+          <div class="ref-copy-col">
+            <div class="ref-header">
+              <span class="ref-letter" id="refLetter">A</span>
+              <span class="dynamic-pill" id="refDynamicBadge" hidden>Movimento</span>
+            </div>
+            <p class="ref-desc" id="refDesc">Forma de referência para a letra A.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cohesive Bento Telemetry & History Well (recessed surface, not another identical card) -->
+      <article class="side-well reveal reveal-3">
+        <div class="panel-head-row">
+          <div class="panel-title" id="panelStatsTitle">Pulso da Sessão</div>
+          <button type="button" class="link-btn" id="btnResetStats">Zerar</button>
+        </div>
+
+        <div class="stats-row stats-row-3">
           <div class="stat-box">
             <span class="stat-value" id="statLetters">0</span>
-            <span class="stat-label" id="statLettersLabel">Letras detectadas</span>
+            <span class="stat-label" id="statLettersLabel">Sinais</span>
           </div>
           <div class="stat-box">
             <span class="stat-value" id="statConf">0%</span>
-            <span class="stat-label" id="statConfLabel">Confiança média</span>
+            <span class="stat-label" id="statConfLabel">Confiança</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statLpm">0</span>
+            <span class="stat-label" id="statLpmLabel">Sinais/min</span>
           </div>
         </div>
+
         <div class="session-timer-row" id="sessionTimerRow" hidden>
           <div class="session-timer-box">
             <span class="session-timer-icon"><i data-lucide="timer" class="lucide-icon"></i></span>
@@ -229,58 +524,90 @@
             <span class="session-timer-label" id="sessionTimerLabel">sessão</span>
           </div>
         </div>
-      </article>
 
-      <article class="card reveal" style="--delay: 0.15s">
-        <div class="panel-title" id="panelHistoryTitle">Histórico recente</div>
+        <div class="session-summary-box" id="sessionSummaryBox" hidden></div>
+
+        <div class="well-divider"></div>
+
+        <div class="panel-title panel-subtitle" id="panelHistoryTitle">Histórico recente</div>
         <div class="history-row" id="historyRow">
-          <span class="muted" id="historyEmpty">Nenhuma letra detectada ainda.</span>
+          <span class="muted" id="historyEmpty">Seus sinais vão aparecer aqui conforme você sinaliza.</span>
         </div>
         <div class="detection-timeline" id="detectionTimeline"></div>
       </article>
 
-      <article class="card reveal" style="--delay: 0.2s">
-        <div class="panel-title" id="panelReferenceTitle">Referência do Alfabeto Manual</div>
-        <div class="alphabet-grid" id="alphabetGrid"></div>
-        <div class="reference-card" id="referenceCard" hidden>
-          <span class="ref-letter" id="refLetter">A</span>
-          <span class="ref-emoji" id="refEmoji">✊</span>
-          <p class="ref-desc" id="refDesc">Forma de referência para a letra A.</p>
+      <!-- Developer Calibration & Telemetry Card (hidden unless Debug Mode enabled) -->
+      <article class="side-panel calibration-card reveal reveal-3" id="calibrationCard" hidden>
+        <div class="panel-title" id="calibrationTitle">Calibração e Telemetria</div>
+        <pre class="calibration-telemetry" id="calibrationTelemetry">Aguardando câmera...</pre>
+        <div class="calibration-controls">
+          <input type="text" id="calibrationLabelInput" class="text-input text-input-sm" maxlength="12" placeholder="Sinal (ex: A, S, M)">
+          <button type="button" class="btn btn-primary btn-small" id="btnCalibrationCapture">Gravar amostra</button>
+        </div>
+        <p class="setting-hint" id="calibrationStats">0 amostras calibradas (0 sinais)</p>
+        <div class="calibration-actions">
+          <button type="button" class="btn btn-small" id="btnCalibrationExport">Exportar JSON</button>
+          <button type="button" class="btn btn-small" id="btnCalibrationImport">Importar JSON</button>
+          <input type="file" id="calibrationImportInput" accept="application/json" hidden>
+          <button type="button" class="btn btn-small btn-danger" id="btnCalibrationClear">Limpar</button>
         </div>
       </article>
 
-      <article class="card reveal" style="--delay: 0.25s">
-        <div class="panel-title" id="panelHowToTitle">Como usar</div>
+      <!-- Progressive Disclosure Guide (quiet, expandable so returning users aren't cluttered) -->
+      <details class="guide-disclosure reveal reveal-4">
+        <summary class="guide-summary">
+          <span class="panel-title" id="panelHowToTitle">Como tirar melhor proveito</span>
+          <i data-lucide="chevron-down" class="lucide-icon chevron-icon"></i>
+        </summary>
         <ol class="instructions">
-          <li id="inst1">Inicie a câmera e permita acesso no navegador.</li>
-          <li id="inst2">Posicione a mão com boa iluminação e fundo limpo.</li>
-          <li id="inst3">Mantenha o sinal por ~1.5s para auto-adicionar.</li>
-          <li id="inst4">Use os botões para editar o texto reconhecido.</li>
+          <li id="inst1">Inicie a câmera e libere a permissão no navegador.</li>
+          <li id="inst2">Mantenha a mão centralizada dentro do enquadramento, com boa luz.</li>
+          <li id="inst3">Segure o sinal por ~1.5s para confirmar automaticamente (ou use o modo mãos livres).</li>
+          <li id="inst4">Toque nas sugestões de palavras para escrever mais rápido, ouça em voz alta ou gere um cartão em Libras.</li>
         </ol>
-      </article>
+      </details>
     </aside>
   </main>
 
-  <footer class="site-footer reveal" style="--delay: 0.3s">
-    <p id="footerText">Lexis AI roda inteiramente no navegador. Nenhum vídeo é enviado a servidores.</p>
+  <footer class="site-footer reveal reveal-4">
+    <p id="footerText">Tudo acontece no seu dispositivo — nenhum vídeo ou áudio sai do navegador.</p>
     <nav class="footer-links" aria-label="Links do projeto">
       <a href="https://github.com/cleissonbarbosa/lexis-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/cleissonbarbosa/lexis-ai/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://github.com/cleissonbarbosa/lexis-ai/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença MIT</a>
     </nav>
   </footer>
 
   <noscript>
-    <div style="text-align:center;padding:40px 20px;font-family:sans-serif;">
+    <div class="noscript-banner">
       <h1>Lexis AI</h1>
-      <p>Esta aplicação requer JavaScript habilitado para funcionar. Por favor, habilite o JavaScript no seu navegador para utilizar o reconhecimento de língua de sinais em tempo real.</p>
+      <p>Esta aplicação precisa de JavaScript habilitado para reconhecer língua de sinais no navegador.</p>
     </div>
   </noscript>
 
-  <div class="toast" id="toast" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
     <span id="toastMessage"></span>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- Giant Display Modal (for face-to-face communication) -->
+  <div class="modal-overlay" id="displayModalOverlay" hidden>
+    <div class="display-modal" role="dialog" aria-modal="true" aria-label="Exibição em tela gigante">
+      <div class="display-modal-content" id="displayModalContent">
+        <p class="display-modal-text" id="displayModalText"></p>
+      </div>
+      <div class="display-modal-actions">
+        <button type="button" class="btn" id="btnDisplayRotate">
+          <span class="btn-icon"><i data-lucide="rotate-cw" class="lucide-icon"></i></span> Girar 180°
+        </button>
+        <button type="button" class="btn btn-primary" id="btnDisplaySpeak">
+          <span class="btn-icon"><i data-lucide="volume-2" class="lucide-icon"></i></span> Falar
+        </button>
+        <button type="button" class="btn btn-ghost" id="btnDisplayClose">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Structured Studio Settings Drawer/Modal -->
   <div class="modal-overlay" id="settingsOverlay" hidden>
     <div class="modal" role="dialog" aria-labelledby="settingsModalTitle" aria-modal="true">
       <div class="modal-header">
@@ -288,74 +615,192 @@
         <button class="modal-close" id="btnCloseSettings" aria-label="Fechar">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="setting-group">
-          <div class="setting-toggle-row">
-            <span class="setting-label" id="settingDarkModeLabel">Tema escuro</span>
-            <label class="toggle-switch">
-              <input type="checkbox" id="settingDarkMode">
-              <span class="toggle-slider"></span>
-            </label>
+        <!-- Section 1: Quick Presets & Detection -->
+        <section class="settings-section">
+          <h3 class="settings-section-title">Ritmo e Reconhecimento</h3>
+
+          <div class="setting-group">
+            <span class="setting-label" id="settingPresetsLabel">Perfis rápidos</span>
+            <div class="preset-buttons">
+              <button type="button" class="btn btn-small" data-preset="beginner" id="btnPresetBeginner">Iniciante</button>
+              <button type="button" class="btn btn-small" data-preset="balanced" id="btnPresetBalanced">Balanceado</button>
+              <button type="button" class="btn btn-small" data-preset="fast" id="btnPresetFast">Rápido</button>
+            </div>
           </div>
-        </div>
 
-        <div class="setting-group">
-          <div class="setting-toggle-row">
-            <span class="setting-label" id="settingSoundFeedbackLabel">Feedback sonoro</span>
-            <label class="toggle-switch">
-              <input type="checkbox" id="settingSoundFeedback">
-              <span class="toggle-slider"></span>
+          <div class="setting-group">
+            <label class="setting-label" for="settingHoldDuration">
+              <span id="settingHoldDurationLabel">Tempo para confirmar</span>
+              <span class="setting-value" id="settingHoldDurationValue">1.5s</span>
             </label>
+            <input type="range" id="settingHoldDuration" class="setting-range" min="500" max="5000" step="100" value="1500">
+            <p class="setting-hint" id="settingHoldDurationHint">Quanto tempo segurar o sinal para adicioná-lo automaticamente.</p>
           </div>
-          <p class="setting-hint" id="settingSoundFeedbackHint">Emitir um som ao detectar/adicionar uma letra.</p>
-        </div>
 
-        <div class="setting-group">
-          <label class="setting-label" for="settingHoldDuration">
-            <span id="settingHoldDurationLabel">Tempo para auto-adicionar</span>
-            <span class="setting-value" id="settingHoldDurationValue">1.5s</span>
-          </label>
-          <input type="range" id="settingHoldDuration" class="setting-range" min="500" max="5000" step="100" value="1500">
-          <p class="setting-hint" id="settingHoldDurationHint">Tempo que o sinal precisa ser mantido para auto-adicionar a letra.</p>
-        </div>
+          <div class="setting-group">
+            <label class="setting-label" for="settingMinConfidence">
+              <span id="settingMinConfidenceLabel">Confiança mínima</span>
+              <span class="setting-value" id="settingMinConfidenceValue">65%</span>
+            </label>
+            <input type="range" id="settingMinConfidence" class="setting-range" min="30" max="95" step="5" value="65">
+            <p class="setting-hint" id="settingMinConfidenceHint">Confiança mínima para considerar uma detecção válida.</p>
+          </div>
 
-        <div class="setting-group">
-          <label class="setting-label" for="settingMinConfidence">
-            <span id="settingMinConfidenceLabel">Confiança mínima</span>
-            <span class="setting-value" id="settingMinConfidenceValue">65%</span>
-          </label>
-          <input type="range" id="settingMinConfidence" class="setting-range" min="30" max="95" step="5" value="65">
-          <p class="setting-hint" id="settingMinConfidenceHint">Confiança mínima para considerar uma detecção válida.</p>
-        </div>
+          <div class="setting-group">
+            <label class="setting-label" for="settingAutoAddConfidence">
+              <span id="settingAutoAddConfidenceLabel">Confiança para auto-adicionar</span>
+              <span class="setting-value" id="settingAutoAddConfidenceValue">70%</span>
+            </label>
+            <input type="range" id="settingAutoAddConfidence" class="setting-range" min="40" max="98" step="2" value="70">
+            <p class="setting-hint" id="settingAutoAddConfidenceHint">Confiança mínima para auto-adicionar (sempre >= confiança mínima).</p>
+          </div>
 
-        <div class="setting-group">
-          <label class="setting-label" for="settingAutoAddConfidence">
-            <span id="settingAutoAddConfidenceLabel">Confiança para auto-adicionar</span>
-            <span class="setting-value" id="settingAutoAddConfidenceValue">70%</span>
-          </label>
-          <input type="range" id="settingAutoAddConfidence" class="setting-range" min="40" max="98" step="2" value="70">
-          <p class="setting-hint" id="settingAutoAddConfidenceHint">Confiança mínima necessária para auto-adicionar uma letra.</p>
-        </div>
+          <div class="setting-group">
+            <label class="setting-label" for="settingCooldown">
+              <span id="settingCooldownLabel">Intervalo entre adições</span>
+              <span class="setting-value" id="settingCooldownValue">0.9s</span>
+            </label>
+            <input type="range" id="settingCooldown" class="setting-range" min="200" max="3000" step="100" value="900">
+            <p class="setting-hint" id="settingCooldownHint">Pausa após confirmar um sinal antes de aceitar o próximo.</p>
+          </div>
 
-        <div class="setting-group">
-          <label class="setting-label" for="settingCooldown">
-            <span id="settingCooldownLabel">Intervalo entre adições</span>
-            <span class="setting-value" id="settingCooldownValue">0.9s</span>
-          </label>
-          <input type="range" id="settingCooldown" class="setting-range" min="200" max="3000" step="100" value="900">
-          <p class="setting-hint" id="settingCooldownHint">Tempo de espera após auto-adicionar antes de aceitar novo sinal.</p>
-        </div>
+          <div class="setting-group">
+            <label class="setting-label" for="settingDetectionSmoothing">
+              <span id="settingDetectionSmoothingLabel">Suavização</span>
+              <span class="setting-value" id="settingDetectionSmoothingValue">3 frames</span>
+            </label>
+            <input type="range" id="settingDetectionSmoothing" class="setting-range" min="1" max="10" step="1" value="3">
+            <p class="setting-hint" id="settingDetectionSmoothingHint">Frames consecutivos para estabilizar o sinal. Maior = mais estável.</p>
+          </div>
+        </section>
 
-        <div class="setting-group">
-          <label class="setting-label" for="settingDetectionSmoothing">
-            <span id="settingDetectionSmoothingLabel">Suavização da detecção</span>
-            <span class="setting-value" id="settingDetectionSmoothingValue">3 frames</span>
-          </label>
-          <input type="range" id="settingDetectionSmoothing" class="setting-range" min="1" max="10" step="1" value="3">
-          <p class="setting-hint" id="settingDetectionSmoothingHint">Número de frames consecutivos com o mesmo sinal para confirmar a detecção. Maior = mais estável, menor = mais rápido.</p>
-        </div>
+        <!-- Section 2: Camera & Visuals -->
+        <section class="settings-section">
+          <h3 class="settings-section-title">Câmera e Enquadramento</h3>
+
+          <div class="setting-grid-2">
+            <div class="setting-group">
+              <label class="setting-label" for="settingDominantHand" id="settingDominantHandLabel">Mão dominante</label>
+              <select id="settingDominantHand" class="select-input">
+                <option value="auto" id="optDominantAuto">Automático</option>
+                <option value="Right" id="optDominantRight">Mão direita</option>
+                <option value="Left" id="optDominantLeft">Mão esquerda</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="settingCameraQuality" id="settingCameraQualityLabel">Qualidade</label>
+              <select id="settingCameraQuality" class="select-input">
+                <option value="eco" id="optQualityEco">Econômico (480p)</option>
+                <option value="balanced" id="optQualityBalanced" selected>Balanceado (720p)</option>
+                <option value="high" id="optQualityHigh">Alto (1080p)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingMirrorCameraLabel">Espelhar câmera frontal</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingMirrorCamera"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingShowSkeletonLabel">Exibir esqueleto da mão</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingShowSkeleton"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingShowFramingGuideLabel">Exibir guia de enquadramento</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingShowFramingGuide"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Hands-Free & Speech -->
+        <section class="settings-section">
+          <h3 class="settings-section-title">Mãos Livres e Voz</h3>
+
+          <div class="setting-group">
+            <label class="setting-label" for="settingHandsFreeSpace">
+              <span id="settingHandsFreeSpaceLabel">Espaço automático por pausa</span>
+              <span class="setting-value" id="settingHandsFreeSpaceValue">Off</span>
+            </label>
+            <input type="range" id="settingHandsFreeSpace" class="setting-range" min="0" max="4000" step="500" value="0">
+            <p class="setting-hint" id="settingHandsFreeSpaceHint">Insere espaço quando a mão sai do quadro por este tempo (0 = desativado).</p>
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingHandsFreeGesturesLabel">Gestos de comando</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingHandsFreeGestures"><span class="toggle-slider"></span></label>
+            </div>
+            <p class="setting-hint" id="settingHandsFreeGesturesHint">Palma aberta da outra mão = Espaço; arraste rápido para a esquerda = Apagar.</p>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingAutoSpeakWordLabel">Falar ao concluir palavra</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingAutoSpeakWord"><span class="toggle-slider"></span></label>
+            </div>
+            <label class="setting-label" for="settingTtsVoice" id="settingTtsVoiceLabel">Voz de leitura (TTS)</label>
+            <select id="settingTtsVoice" class="select-input">
+              <option value="">Padrão do sistema</option>
+            </select>
+            <label class="setting-label" for="settingTtsRate">
+              <span id="settingTtsRateLabel">Velocidade da fala</span>
+              <span class="setting-value" id="settingTtsRateValue">0.95x</span>
+            </label>
+            <input type="range" id="settingTtsRate" class="setting-range" min="0.5" max="1.6" step="0.05" value="0.95">
+          </div>
+        </section>
+
+        <!-- Section 4: Appearance, Language & Accessibility -->
+        <section class="settings-section">
+          <h3 class="settings-section-title">Aparência e Acessibilidade</h3>
+
+          <div class="setting-group">
+            <label class="setting-label" for="settingUiLanguage" id="settingUiLanguageLabel">Idioma da interface</label>
+            <select id="settingUiLanguage" class="select-input"></select>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingDarkModeLabel">Tema escuro</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingDarkMode"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingHighContrastLabel">Alto contraste</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingHighContrast"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingSoundFeedbackLabel">Feedback sonoro</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingSoundFeedback"><span class="toggle-slider"></span></label>
+            </div>
+            <p class="setting-hint" id="settingSoundFeedbackHint">Emitir um som discreto ao confirmar um sinal.</p>
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingHapticFeedbackLabel">Vibração tátil (mobile)</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingHapticFeedback"><span class="toggle-slider"></span></label>
+            </div>
+            <p class="setting-hint" id="settingHapticFeedbackHint">Vibrar brevemente ao confirmar um sinal — útil para pessoas surdas.</p>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label" for="settingSentenceFontSize">
+              <span id="settingSentenceFontSizeLabel">Tamanho da fonte da frase</span>
+              <span class="setting-value" id="settingSentenceFontSizeValue">100%</span>
+            </label>
+            <input type="range" id="settingSentenceFontSize" class="setting-range" min="85" max="160" step="5" value="100">
+          </div>
+        </section>
+
+        <!-- Section 5: Developer / Calibration -->
+        <section class="settings-section">
+          <h3 class="settings-section-title">Avançado</h3>
+          <div class="setting-group">
+            <div class="setting-toggle-row">
+              <span class="setting-label" id="settingDebugModeLabel">Modo Calibração / Telemetria</span>
+              <label class="toggle-switch"><input type="checkbox" id="settingDebugMode"><span class="toggle-slider"></span></label>
+            </div>
+            <p class="setting-hint" id="settingDebugModeHint">Exibe telemetria em tempo real e permite gravar amostras pessoais de calibração.</p>
+          </div>
+        </section>
 
         <div class="setting-group setting-actions">
-          <button class="btn btn-small" id="btnResetSettings">Restaurar padrões</button>
+          <button class="btn btn-small btn-ghost" id="btnResetSettings">Restaurar padrões</button>
         </div>
       </div>
     </div>
@@ -363,7 +808,6 @@
 
   <script src="https://unpkg.com/lucide@0.575.0" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1640029074/camera_utils.js" crossorigin="anonymous" defer></script>
   <script type="module" src="./assets/js/app.js"></script>
 </body>
 </html>

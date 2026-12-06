@@ -7,6 +7,7 @@ on:
       - ".github/workflows/**"
       - "README.md"
       - ".gitignore"
+      - "tests/**"
   workflow_dispatch:
 
 permissions:
@@ -34,26 +35,29 @@ jobs:
         with:
           node-version: 20
 
+      - name: Run unit tests
+        run: node --test tests/*.test.js
+
       - name: Install minification tools
         run: npm install --no-save esbuild csso-cli html-minifier-terser
 
-      - name: Bundle & minify JavaScript
+      - name: Build clean production dist/
         run: |
+          rm -rf dist
+          mkdir -p dist/assets/js dist/assets/css
+          cp -r assets/icons dist/assets/icons
+          cp -r assets/img dist/assets/img
+          cp manifest.json robots.txt sitemap.xml sw.js .nojekyll dist/
+
           npx esbuild assets/js/app.js \
             --bundle \
             --minify \
             --format=esm \
             --target=es2020 \
-            --outfile=assets/js/app.min.js
-          mv assets/js/app.min.js assets/js/app.js
+            --outfile=dist/assets/js/app.js
 
-      - name: Minify CSS
-        run: |
-          npx csso assets/css/main.css --output assets/css/main.min.css
-          mv assets/css/main.min.css assets/css/main.css
+          npx csso assets/css/main.css --output dist/assets/css/main.css
 
-      - name: Minify HTML
-        run: |
           npx html-minifier-terser \
             --collapse-whitespace \
             --remove-comments \
@@ -62,14 +66,8 @@ jobs:
             --minify-css true \
             --minify-js true \
             --minify-urls true \
-            -o index.min.html \
+            -o dist/index.html \
             index.html
-          mv index.min.html index.html
-
-      - name: Clean up build artifacts
-        run: |
-          rm -rf node_modules package.json package-lock.json
-          rm -rf assets/js/core assets/js/data assets/js/utils
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -77,7 +75,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
 
       - name: Deploy
         id: deployment

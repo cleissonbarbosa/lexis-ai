@@ -1,5 +1,57 @@
 const LIBRAS_SVG = (letter) => `assets/icons/libras/${letter.toLowerCase()}.svg`;
 
+export const SIGN_NUMBERS = {
+  libras: {
+    "0": { emoji: "👌", desc: "Todos os dedos unidos formando um círculo (O)" },
+    "1": { emoji: "☝️", desc: "Apenas o indicador estendido para cima" },
+    "2": { emoji: "✌️", desc: "Indicador e médio estendidos em V" },
+    "3": { emoji: "🤟", desc: "Indicador, médio e anelar estendidos" },
+    "4": { emoji: "🖐️", desc: "Quatro dedos estendidos, polegar dobrado na palma" },
+    "5": { emoji: "✋", desc: "Mão aberta ou indicador curvado em gancho com médio estendido" },
+    "6": { emoji: "👍", desc: "Polegar estendido para cima com punho fechado" },
+    "7": { emoji: "👉", desc: "Indicador apontando para o lado/baixo com polegar aberto" },
+    "8": { emoji: "✊", desc: "Punho fechado com polegar sobre os dedos (forma S)" },
+    "9": { emoji: "👌", desc: "Indicador curvado tocando polegar, demais dedos estendidos" }
+  },
+  asl: {
+    "0": { emoji: "👌", desc: "Fingers and thumb form an O shape" },
+    "1": { emoji: "☝️", desc: "Index finger extended upward" },
+    "2": { emoji: "✌️", desc: "Index and middle fingers extended in V" },
+    "3": { emoji: "🤟", desc: "Thumb, index, and middle fingers extended" },
+    "4": { emoji: "🖐️", desc: "Four fingers extended, thumb folded" },
+    "5": { emoji: "✋", desc: "All five fingers extended and spread" },
+    "6": { emoji: "🤟", desc: "Thumb touches pinky tip, other three fingers up" },
+    "7": { emoji: "🤟", desc: "Thumb touches ring tip, other three fingers up" },
+    "8": { emoji: "🤟", desc: "Thumb touches middle tip, other three fingers up" },
+    "9": { emoji: "👌", desc: "Thumb touches index tip, other three fingers up" }
+  }
+};
+
+export const SIGN_WORDS = {
+  libras: {
+    "OLÁ": { emoji: "👋", dynamic: true, desc: "Mão aberta acenando lateralmente" },
+    "TUDO BEM": { emoji: "👍", dynamic: false, desc: "Polegar estendido para cima (joinha)" },
+    "EU TE AMO": { emoji: "🤟", dynamic: false, desc: "Polegar, indicador e mindinho estendidos" },
+    "SIM": { emoji: "✊", dynamic: true, desc: "Punho fechado balançando para cima e para baixo" },
+    "NÃO": { emoji: "☝️", dynamic: true, desc: "Indicador estendido balançando de um lado para o outro" },
+    "OBRIGADO": { emoji: "🙏", dynamic: true, desc: "Mão plana deslizando para frente e para baixo" },
+    "POR FAVOR": { emoji: "✋", dynamic: true, desc: "Mão plana em movimento circular" },
+    "DESCULPA": { emoji: "🤙", dynamic: true, desc: "Mão em Y realizando movimento circular" },
+    "AJUDA": { emoji: "🤝", dynamic: false, desc: "Duas mãos: punho apoiado sobre a palma aberta" }
+  },
+  asl: {
+    "HELLO": { emoji: "👋", dynamic: true, desc: "Open hand waving side to side" },
+    "OK": { emoji: "👍", dynamic: false, desc: "Thumb extended upward" },
+    "I LOVE YOU": { emoji: "🤟", dynamic: false, desc: "Thumb, index, and pinky extended" },
+    "YES": { emoji: "✊", dynamic: true, desc: "Closed fist nodding up and down" },
+    "NO": { emoji: "☝️", dynamic: true, desc: "Index finger shaking horizontally" },
+    "THANK YOU": { emoji: "🙏", dynamic: true, desc: "Flat hand sweeping forward and downward" },
+    "PLEASE": { emoji: "✋", dynamic: true, desc: "Flat hand moving in a gentle circle" },
+    "SORRY": { emoji: "🤙", dynamic: true, desc: "Y-handshape moving in a circle" },
+    "HELP": { emoji: "🤝", dynamic: false, desc: "Two hands: fist resting on open palm" }
+  }
+};
+
 export const SIGN_GESTURES = {
   libras: {
     label: "Libras",
@@ -8,15 +60,15 @@ export const SIGN_GESTURES = {
       A: { emoji: "", icon: LIBRAS_SVG("a"), desc: "Punho fechado, polegar ao lado do indicador" },
       B: { emoji: "", icon: LIBRAS_SVG("b"), desc: "Mão aberta, dedos juntos, polegar sobre a palma" },
       C: { emoji: "", icon: LIBRAS_SVG("c"), desc: "Mão curvada em forma de C" },
-      Ç: { emoji: "", icon: LIBRAS_SVG("ç"), desc: "Mão em C com movimento descendente (cedilha)" },
+      Ç: { emoji: "", icon: LIBRAS_SVG("ç"), dynamic: true, desc: "Mão em C com movimento descendente ou tremor lateral (cedilha)" },
       D: { emoji: "", icon: LIBRAS_SVG("d"), desc: "Indicador estendido, demais dedos e polegar formam círculo" },
       E: { emoji: "", icon: LIBRAS_SVG("e"), desc: "Dedos dobrados sobre a palma, polegar encostado na frente deles" },
       F: { emoji: "", icon: LIBRAS_SVG("f"), desc: "Indicador dobrado, polegar encostado no lado externo do indicador" },
       G: { emoji: "", icon: LIBRAS_SVG("g"), desc: "Indicador e polegar apontando para cima" },
-      H: { emoji: "", icon: LIBRAS_SVG("h"), desc: "Dedos indicador e médio em V, polegar entre eles, com movimento de rotação" },
+      H: { emoji: "", icon: LIBRAS_SVG("h"), dynamic: true, desc: "Dedos indicador e médio em V, polegar entre eles, com rotação do pulso" },
       I: { emoji: "", icon: LIBRAS_SVG("i"), desc: "Punho com mindinho estendido" },
-      J: { emoji: "", icon: LIBRAS_SVG("j"), desc: "Como I, traçando um J no ar" },
-      K: { emoji: "", icon: LIBRAS_SVG("k"), desc: "Dedos indicador e médio em V, polegar entre eles, movendo para cima" },
+      J: { emoji: "", icon: LIBRAS_SVG("j"), dynamic: true, desc: "Como I, traçando a curva de um J no ar com o mindinho" },
+      K: { emoji: "", icon: LIBRAS_SVG("k"), dynamic: true, desc: "Dedos indicador e médio em V, polegar entre eles, movendo para cima" },
       L: { emoji: "", icon: LIBRAS_SVG("l"), desc: "Indicador para cima, polegar para o lado (forma L)" },
       M: { emoji: "", icon: LIBRAS_SVG("m"), desc: "Polegar sob três dedos (indicador, médio, anelar)" },
       N: { emoji: "", icon: LIBRAS_SVG("n"), desc: "Polegar sob dois dedos (indicador e médio)" },
@@ -29,9 +81,9 @@ export const SIGN_GESTURES = {
       U: { emoji: "", icon: LIBRAS_SVG("u"), desc: "Indicador e médio estendidos juntos" },
       V: { emoji: "", icon: LIBRAS_SVG("v"), desc: "Indicador e médio estendidos e separados" },
       W: { emoji: "", icon: LIBRAS_SVG("w"), desc: "Indicador, médio e anelar estendidos e separados" },
-      X: { emoji: "", icon: LIBRAS_SVG("x"), desc: "Indicador em gancho, realizando um movimento de puxar para trás" },
+      X: { emoji: "", icon: LIBRAS_SVG("x"), dynamic: true, desc: "Indicador em gancho, realizando um movimento de puxar para trás" },
       Y: { emoji: "", icon: LIBRAS_SVG("y"), desc: "Polegar e mindinho estendidos" },
-      Z: { emoji: "", icon: LIBRAS_SVG("z"), desc: "Indicador traça um Z no ar" }
+      Z: { emoji: "", icon: LIBRAS_SVG("z"), dynamic: true, desc: "Indicador traça um Z em zigue-zague no ar" }
     }
   },
   asl: {
@@ -47,7 +99,7 @@ export const SIGN_GESTURES = {
       G: { emoji: "👉", desc: "Fist with thumb and index pointing sideways" },
       H: { emoji: "👉", desc: "Index and middle pointing sideways together" },
       I: { emoji: "🤙", desc: "Fist with pinky extended" },
-      J: { emoji: "🤙", desc: "Like I, traced in J motion" },
+      J: { emoji: "🤙", dynamic: true, desc: "Like I, traced in a J curve downward" },
       K: { emoji: "✌️", desc: "Index and middle up spread apart, thumb between them" },
       L: { emoji: "🤟", desc: "Index up, thumb out at right angle forming L" },
       M: { emoji: "✊", desc: "Thumb tucked under three fingers" },
@@ -63,7 +115,7 @@ export const SIGN_GESTURES = {
       W: { emoji: "🤟", desc: "Index, middle, and ring fingers up spread apart" },
       X: { emoji: "☝️", desc: "Index finger hooked/bent" },
       Y: { emoji: "🤙", desc: "Thumb and pinky extended outward" },
-      Z: { emoji: "☝️", desc: "Index finger traces Z shape in air" }
+      Z: { emoji: "☝️", dynamic: true, desc: "Index finger traces Z zig-zag in air" }
     }
   },
   bsl: {
@@ -74,28 +126,28 @@ export const SIGN_GESTURES = {
       B: { emoji: "👆", desc: "Point to index finger of open non-dominant hand" },
       C: { emoji: "🤏", desc: "Curved hand forming C shape" },
       D: { emoji: "👆", desc: "Point to middle finger of non-dominant hand" },
-      E: { emoji: "👆", desc: "Point to ring finger of non-dominant hand" },
+      E: { emoji: "👆", desc: "Point to index tip of open non-dominant hand" },
       F: { emoji: "🤞", desc: "Index and middle crossed on non-dominant palm" },
       G: { emoji: "👉", desc: "Point with index at non-dominant fist" },
       H: { emoji: "✋", desc: "Flat hands side by side, dominant over non-dominant" },
-      I: { emoji: "☝️", desc: "Point to pinky of non-dominant hand" },
-      J: { emoji: "✋", desc: "Point to pinky, then curve downward (J motion)" },
+      I: { emoji: "☝️", desc: "Point to middle tip of open non-dominant hand" },
+      J: { emoji: "✋", dynamic: true, desc: "Point to middle tip, then curve downward (J motion)" },
       K: { emoji: "✌️", desc: "Index and middle on non-dominant palm" },
       L: { emoji: "👐", desc: "L-shape with thumb and index of both hands" },
       M: { emoji: "✋", desc: "Three fingers down on non-dominant palm" },
       N: { emoji: "✋", desc: "Two fingers down on non-dominant palm" },
-      O: { emoji: "👌", desc: "Thumb and fingers form O (circle shape)" },
+      O: { emoji: "👌", desc: "Point to ring tip of open non-dominant hand" },
       P: { emoji: "👇", desc: "Index down on non-dominant palm" },
       Q: { emoji: "👇", desc: "Fist against non-dominant palm, twist" },
       R: { emoji: "✋", desc: "Tap non-dominant palm twice" },
       S: { emoji: "✊", desc: "Fist on non-dominant palm" },
       T: { emoji: "✋", desc: "Tap side of non-dominant hand" },
-      U: { emoji: "✌️", desc: "Two fingers up on non-dominant palm" },
+      U: { emoji: "✌️", desc: "Point to pinky tip of open non-dominant hand" },
       V: { emoji: "✌️", desc: "V on non-dominant hand" },
       W: { emoji: "🤟", desc: "W shape with three fingers on non-dominant palm" },
-      X: { emoji: "✊", desc: "Crossed fists" },
+      X: { emoji: "✊", desc: "Crossed index fingers" },
       Y: { emoji: "🤙", desc: "Thumb and pinky on non-dominant palm" },
-      Z: { emoji: "☝️", desc: "Index traces Z on non-dominant palm" }
+      Z: { emoji: "☝️", dynamic: true, desc: "Index traces Z on non-dominant palm" }
     }
   },
   ipsl: {
@@ -111,7 +163,7 @@ export const SIGN_GESTURES = {
       G: { emoji: "👉", desc: "شہادت اور انگوٹھا سائیڈ کی طرف" },
       H: { emoji: "👉", desc: "شہادت اور درمیانی سائیڈ کی طرف" },
       I: { emoji: "🤙", desc: "چھنگلی کھلی، باقی بند" },
-      J: { emoji: "🤙", desc: "چھنگلی سے J بنائیں" },
+      J: { emoji: "🤙", dynamic: true, desc: "چھنگلی سے J بنائیں" },
       K: { emoji: "✌️", desc: "شہادت اور درمیانی کھلی، انگوٹھا بیچ میں" },
       L: { emoji: "🤟", desc: "شہادت اوپر، انگوٹھا باہر (L شکل)" },
       M: { emoji: "✊", desc: "تین انگلیوں کے نیچے انگوٹھا" },
@@ -127,7 +179,7 @@ export const SIGN_GESTURES = {
       W: { emoji: "🤟", desc: "تین انگلیاں کھلی" },
       X: { emoji: "☝️", desc: "شہادت خمیدہ" },
       Y: { emoji: "🤙", desc: "انگوٹھا اور چھنگلی کھلی" },
-      Z: { emoji: "☝️", desc: "شہادت سے Z بنائیں" }
+      Z: { emoji: "☝️", dynamic: true, desc: "شہادت سے Z بنائیں" }
     }
   },
   csl: {
@@ -143,7 +195,7 @@ export const SIGN_GESTURES = {
       G: { emoji: "👉", desc: "食指和拇指横指" },
       H: { emoji: "👉", desc: "食指和中指横指" },
       I: { emoji: "🤙", desc: "小指伸出，其余握拳" },
-      J: { emoji: "🤙", desc: "小指伸出画J" },
+      J: { emoji: "🤙", dynamic: true, desc: "小指伸出画J" },
       K: { emoji: "✌️", desc: "食指和中指伸开，拇指在中间" },
       L: { emoji: "🤟", desc: "食指向上，拇指向外（L形）" },
       M: { emoji: "✊", desc: "拇指在三指下方" },
@@ -159,7 +211,7 @@ export const SIGN_GESTURES = {
       W: { emoji: "🤟", desc: "食指、中指、无名指分开伸出" },
       X: { emoji: "☝️", desc: "食指弯曲成钩" },
       Y: { emoji: "🤙", desc: "拇指和小指伸出" },
-      Z: { emoji: "☝️", desc: "食指画Z字" }
+      Z: { emoji: "☝️", dynamic: true, desc: "食指画Z字" }
     }
   },
   jsl: {
@@ -175,7 +227,7 @@ export const SIGN_GESTURES = {
       G: { emoji: "👉", desc: "人差し指と親指を横に" },
       H: { emoji: "👉", desc: "人差し指と中指を横に" },
       I: { emoji: "🤙", desc: "小指を伸ばし他は握る" },
-      J: { emoji: "🤙", desc: "小指でJの動きを描く" },
+      J: { emoji: "🤙", dynamic: true, desc: "小指でJの動きを描く" },
       K: { emoji: "✌️", desc: "人差し指と中指を開き親指を間に" },
       L: { emoji: "🤟", desc: "人差し指を上、親指を横に（L字型）" },
       M: { emoji: "✊", desc: "3本の指の下に親指" },
@@ -191,7 +243,7 @@ export const SIGN_GESTURES = {
       W: { emoji: "🤟", desc: "人差し指・中指・薬指を開いて伸ばす" },
       X: { emoji: "☝️", desc: "人差し指を鉤形に曲げる" },
       Y: { emoji: "🤙", desc: "親指と小指を伸ばす" },
-      Z: { emoji: "☝️", desc: "人差し指でZ形を描く" }
+      Z: { emoji: "☝️", dynamic: true, desc: "人差し指でZ形を描く" }
     }
   },
   lgp: {
@@ -207,7 +259,7 @@ export const SIGN_GESTURES = {
       G: { emoji: "👉", desc: "Indicador e polegar a apontar para o lado" },
       H: { emoji: "👉", desc: "Indicador e médio a apontar para o lado" },
       I: { emoji: "🤙", desc: "Mindinho estendido, restantes fechados" },
-      J: { emoji: "🤙", desc: "Como I, a traçar um J" },
+      J: { emoji: "🤙", dynamic: true, desc: "Como I, a traçar um J" },
       K: { emoji: "✌️", desc: "Indicador e médio abertos, polegar entre eles" },
       L: { emoji: "🤟", desc: "Indicador para cima, polegar para o lado (forma L)" },
       M: { emoji: "✊", desc: "Polegar sob três dedos" },
@@ -223,7 +275,7 @@ export const SIGN_GESTURES = {
       W: { emoji: "🤟", desc: "Indicador, médio e anelar separados e estendidos" },
       X: { emoji: "☝️", desc: "Indicador curvado em gancho" },
       Y: { emoji: "🤙", desc: "Polegar e mindinho estendidos" },
-      Z: { emoji: "☝️", desc: "Indicador traça um Z no ar" }
+      Z: { emoji: "☝️", dynamic: true, desc: "Indicador traça um Z no ar" }
     }
   }
 };
