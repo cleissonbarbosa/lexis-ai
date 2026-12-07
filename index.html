@@ -138,26 +138,42 @@
 
   <main class="layout" id="mainContent">
     <section class="left-col">
-      <article class="studio-stage camera-card reveal reveal-1">
-        <!-- Main Feature Navigation Tabs -->
-        <nav class="app-tabs" role="tablist" aria-label="Modos do aplicativo">
-          <button type="button" class="app-tab active" role="tab" aria-selected="true" id="tabRecognize" data-tab="recognize">
-            <i data-lucide="camera" class="lucide-icon"></i>
-            <span id="tabRecognizeText">Reconhecer</span>
+      <article class="studio-stage camera-card reveal reveal-1" data-active-tab="recognize">
+        <!-- Unified Fullscreen Top Bar (shown in fullscreen across ALL tabs) -->
+        <div class="fullscreen-bar">
+          <div class="fullscreen-bar-left">
+            <span class="fullscreen-title" id="fullscreenTitle">Tela cheia</span>
+          </div>
+          <button type="button" class="btn btn-small" id="btnExitFullscreen">
+            <span class="btn-icon"><i data-lucide="minimize-2" class="lucide-icon"></i></span> Sair da tela cheia
           </button>
-          <button type="button" class="app-tab" role="tab" aria-selected="false" id="tabTranslate" data-tab="translate">
-            <i data-lucide="hand" class="lucide-icon"></i>
-            <span id="tabTranslateText">Texto → Libras</span>
+        </div>
+
+        <!-- Stage Top Bar: Navigation Tabs + Global Fullscreen Trigger -->
+        <div class="stage-topbar">
+          <nav class="app-tabs" role="tablist" aria-label="Modos do aplicativo">
+            <button type="button" class="app-tab active" role="tab" aria-selected="true" id="tabRecognize" data-tab="recognize">
+              <i data-lucide="camera" class="lucide-icon"></i>
+              <span id="tabRecognizeText">Reconhecer</span>
+            </button>
+            <button type="button" class="app-tab" role="tab" aria-selected="false" id="tabTranslate" data-tab="translate">
+              <i data-lucide="hand" class="lucide-icon"></i>
+              <span id="tabTranslateText">Texto → Libras</span>
+            </button>
+            <button type="button" class="app-tab" role="tab" aria-selected="false" id="tabPractice" data-tab="practice">
+              <i data-lucide="graduation-cap" class="lucide-icon"></i>
+              <span id="tabPracticeText">Praticar</span>
+            </button>
+            <button type="button" class="app-tab" role="tab" aria-selected="false" id="tabConversation" data-tab="conversation">
+              <i data-lucide="messages-square" class="lucide-icon"></i>
+              <span id="tabConversationText">Conversa</span>
+            </button>
+          </nav>
+
+          <button type="button" class="icon-btn fullscreen-trigger-btn" id="btnFullscreen" title="Tela cheia" aria-label="Tela cheia">
+            <i data-lucide="maximize-2" class="lucide-icon"></i>
           </button>
-          <button type="button" class="app-tab" role="tab" aria-selected="false" id="tabPractice" data-tab="practice">
-            <i data-lucide="graduation-cap" class="lucide-icon"></i>
-            <span id="tabPracticeText">Praticar</span>
-          </button>
-          <button type="button" class="app-tab" role="tab" aria-selected="false" id="tabConversation" data-tab="conversation">
-            <i data-lucide="messages-square" class="lucide-icon"></i>
-            <span id="tabConversationText">Conversa</span>
-          </button>
-        </nav>
+        </div>
 
         <!-- Camera & Recognition Section (shared between Recognize and Practice tabs) -->
         <div id="cameraSection">
@@ -217,8 +233,10 @@
             </div>
           </div>
 
-          <!-- Camera Viewfinder -->
-          <div class="camera-wrapper" id="cameraWrapper">
+          <!-- Camera Stage Column (viewfinder + video bar + main stage controls) -->
+          <div class="camera-stage-col">
+            <!-- Camera Viewfinder -->
+            <div class="camera-wrapper" id="cameraWrapper">
             <div class="camera-placeholder" id="placeholder">
               <div class="camera-placeholder-mark" aria-hidden="true">
                 <i data-lucide="aperture" class="lucide-icon lucide-lg"></i>
@@ -287,15 +305,8 @@
             <button type="button" class="btn btn-small" id="btnVideoExportJson">JSON</button>
           </div>
 
-          <div class="fullscreen-bar">
-            <span class="fullscreen-title" id="fullscreenTitle">Modo Tela Cheia</span>
-            <button class="btn btn-small" id="btnExitFullscreen">
-              <span class="btn-icon"><i data-lucide="x" class="lucide-icon"></i></span> Sair
-            </button>
-          </div>
-
-          <!-- Focused Stage Controls (3 primary camera actions — no button wall!) -->
-          <div class="controls" role="group" id="controlsGroup" aria-label="Controles de reconhecimento">
+          <!-- Focused Stage Controls -->
+          <div class="controls" role="group" id="controlsGroup" aria-label="Controles da câmera">
             <button class="btn btn-primary" id="btnStart">
               <span class="btn-icon"><i data-lucide="play" class="lucide-icon"></i></span> Iniciar câmera
             </button>
@@ -304,10 +315,8 @@
               <span id="btnVideoUploadText">Vídeo</span>
             </button>
             <input type="file" id="videoFileInput" accept="video/*" hidden>
-            <button class="btn btn-ghost" id="btnFullscreen" title="Tela cheia">
-              <span class="btn-icon"><i data-lucide="maximize" class="lucide-icon"></i></span> Tela cheia
-            </button>
           </div>
+          </div><!-- /.camera-stage-col -->
 
           <!-- Editorial Sentence Composer -->
           <div class="sentence-box" id="sentenceBox">
@@ -445,24 +454,45 @@
         <!-- Face-to-Face Conversation Section -->
         <div id="conversationPanel" class="feature-panel" hidden>
           <div class="stage-heading panel-intro">
-            <h2 id="conversationTitle">Conversa Presencial</h2>
-            <p id="conversationSubtitle">Alterne entre o que você sinaliza na câmera e respostas digitadas para exibir em Libras.</p>
+            <h2 id="conversationTitle">Conversa presencial</h2>
+            <p id="conversationSubtitle">Alterne entre o que você sinaliza na câmera e respostas digitadas para mostrar em Libras.</p>
           </div>
 
           <div class="conv-toolbar">
-            <button type="button" class="btn btn-primary btn-small" id="btnConvAddSigned">
-              <span class="btn-icon"><i data-lucide="send" class="lucide-icon"></i></span>
-              <span id="btnConvAddSignedText">Enviar frase sinalizada</span>
+            <div class="conv-toolbar-left">
+              <button type="button" class="btn btn-primary btn-small" id="btnConvAddSigned" disabled>
+                <span class="btn-icon"><i data-lucide="send" class="lucide-icon"></i></span>
+                <span id="btnConvAddSignedText">Enviar frase sinalizada</span>
+              </button>
+              <span class="conv-pending-preview" id="convPendingPreview" hidden></span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-small" id="btnConvClear" disabled>
+              <span class="btn-icon"><i data-lucide="trash-2" class="lucide-icon"></i></span>
+              <span id="btnConvClearText">Limpar conversa</span>
+            </button>
+          </div>
+
+          <!-- Inline Libras Animation Drawer (keeps user inside Conversation tab!) -->
+          <div class="conv-sign-preview" id="convSignPreview" hidden>
+            <div class="conv-preview-visual-wrap">
+              <div class="conv-preview-visual" id="convSignVisual"></div>
+              <div class="conv-preview-letter" id="convSignLetter">—</div>
+            </div>
+            <div class="conv-preview-meta">
+              <p class="conv-preview-phrase" id="convSignPhrase"></p>
+            </div>
+            <button type="button" class="icon-btn conv-preview-close" id="btnConvClosePreview" aria-label="Fechar prévia em Libras">
+              <i data-lucide="x" class="lucide-icon"></i>
             </button>
           </div>
 
           <div class="conversation-list" id="conversationList">
-            <p class="muted conversation-empty">Comece uma conversa — sinalize pela câmera ou escreva uma resposta abaixo.</p>
+            <p class="muted conversation-empty">Nenhuma mensagem ainda. Sinalize na câmera ou escreva uma resposta abaixo.</p>
           </div>
 
           <div class="conv-reply-row">
             <input type="text" id="convReplyInput" class="text-input" placeholder="Escreva uma resposta para mostrar em Libras...">
-            <button type="button" class="btn btn-accent" id="btnConvSendReply">
+            <button type="button" class="btn btn-primary" id="btnConvSendReply">
               <span class="btn-icon"><i data-lucide="hand" class="lucide-icon"></i></span>
               <span id="btnConvSendReplyText">Mostrar em Libras</span>
             </button>
@@ -619,55 +649,63 @@
             <span class="setting-label" id="settingPresetsLabel">Perfis rápidos</span>
             <div class="preset-buttons">
               <button type="button" class="btn btn-small" data-preset="beginner" id="btnPresetBeginner">Iniciante</button>
-              <button type="button" class="btn btn-small" data-preset="balanced" id="btnPresetBalanced">Equilibrado</button>
+              <button type="button" class="btn btn-small active" data-preset="balanced" id="btnPresetBalanced" aria-pressed="true">Equilibrado</button>
               <button type="button" class="btn btn-small" data-preset="fast" id="btnPresetFast">Rápido</button>
             </div>
           </div>
 
-          <div class="setting-group">
-            <label class="setting-label" for="settingHoldDuration">
-              <span id="settingHoldDurationLabel">Tempo para confirmar</span>
-              <span class="setting-value" id="settingHoldDurationValue">1.5s</span>
-            </label>
-            <input type="range" id="settingHoldDuration" class="setting-range" min="500" max="5000" step="100" value="1500">
-            <p class="setting-hint" id="settingHoldDurationHint">Por quanto tempo segurar o sinal até ele entrar na frase.</p>
-          </div>
+          <details class="advanced-tuning">
+            <summary class="advanced-tuning-summary">
+              <span id="settingsFineTuningLabel">Ajuste fino da leitura</span>
+              <i data-lucide="chevron-down" class="lucide-icon chevron-icon"></i>
+            </summary>
+            <div class="advanced-tuning-body">
+              <div class="setting-group">
+                <label class="setting-label" for="settingHoldDuration">
+                  <span id="settingHoldDurationLabel">Tempo para confirmar</span>
+                  <span class="setting-value" id="settingHoldDurationValue">1.5s</span>
+                </label>
+                <input type="range" id="settingHoldDuration" class="setting-range" min="500" max="5000" step="100" value="1500">
+                <p class="setting-hint" id="settingHoldDurationHint">Por quanto tempo segurar o sinal até ele entrar na frase.</p>
+              </div>
 
-          <div class="setting-group">
-            <label class="setting-label" for="settingMinConfidence">
-              <span id="settingMinConfidenceLabel">Sensibilidade da leitura</span>
-              <span class="setting-value" id="settingMinConfidenceValue">65%</span>
-            </label>
-            <input type="range" id="settingMinConfidence" class="setting-range" min="30" max="95" step="5" value="65">
-            <p class="setting-hint" id="settingMinConfidenceHint">Valores menores reagem mais rápido; maiores evitam leituras acidentais.</p>
-          </div>
+              <div class="setting-group">
+                <label class="setting-label" for="settingMinConfidence">
+                  <span id="settingMinConfidenceLabel">Sensibilidade da leitura</span>
+                  <span class="setting-value" id="settingMinConfidenceValue">65%</span>
+                </label>
+                <input type="range" id="settingMinConfidence" class="setting-range" min="30" max="95" step="5" value="65">
+                <p class="setting-hint" id="settingMinConfidenceHint">Valores menores reagem mais rápido; maiores evitam leituras acidentais.</p>
+              </div>
 
-          <div class="setting-group">
-            <label class="setting-label" for="settingAutoAddConfidence">
-              <span id="settingAutoAddConfidenceLabel">Exigência para confirmar</span>
-              <span class="setting-value" id="settingAutoAddConfidenceValue">70%</span>
-            </label>
-            <input type="range" id="settingAutoAddConfidence" class="setting-range" min="40" max="98" step="2" value="70">
-            <p class="setting-hint" id="settingAutoAddConfidenceHint">Certeza mínima antes de adicionar o sinal automaticamente.</p>
-          </div>
+              <div class="setting-group">
+                <label class="setting-label" for="settingAutoAddConfidence">
+                  <span id="settingAutoAddConfidenceLabel">Exigência para confirmar</span>
+                  <span class="setting-value" id="settingAutoAddConfidenceValue">70%</span>
+                </label>
+                <input type="range" id="settingAutoAddConfidence" class="setting-range" min="40" max="98" step="2" value="70">
+                <p class="setting-hint" id="settingAutoAddConfidenceHint">Certeza mínima antes de adicionar o sinal automaticamente.</p>
+              </div>
 
-          <div class="setting-group">
-            <label class="setting-label" for="settingCooldown">
-              <span id="settingCooldownLabel">Pausa entre sinais</span>
-              <span class="setting-value" id="settingCooldownValue">0.9s</span>
-            </label>
-            <input type="range" id="settingCooldown" class="setting-range" min="200" max="3000" step="100" value="900">
-            <p class="setting-hint" id="settingCooldownHint">Breve intervalo depois de confirmar um sinal antes de ler o próximo.</p>
-          </div>
+              <div class="setting-group">
+                <label class="setting-label" for="settingCooldown">
+                  <span id="settingCooldownLabel">Pausa entre sinais</span>
+                  <span class="setting-value" id="settingCooldownValue">0.9s</span>
+                </label>
+                <input type="range" id="settingCooldown" class="setting-range" min="200" max="3000" step="100" value="900">
+                <p class="setting-hint" id="settingCooldownHint">Breve intervalo depois de confirmar um sinal antes de ler o próximo.</p>
+              </div>
 
-          <div class="setting-group">
-            <label class="setting-label" for="settingDetectionSmoothing">
-              <span id="settingDetectionSmoothingLabel">Estabilidade</span>
-              <span class="setting-value" id="settingDetectionSmoothingValue">3 níveis</span>
-            </label>
-            <input type="range" id="settingDetectionSmoothing" class="setting-range" min="1" max="10" step="1" value="3">
-            <p class="setting-hint" id="settingDetectionSmoothingHint">Quanto maior, menos a letra oscila na tela, com uma pequena demora para trocar.</p>
-          </div>
+              <div class="setting-group">
+                <label class="setting-label" for="settingDetectionSmoothing">
+                  <span id="settingDetectionSmoothingLabel">Estabilidade</span>
+                  <span class="setting-value" id="settingDetectionSmoothingValue">3 níveis</span>
+                </label>
+                <input type="range" id="settingDetectionSmoothing" class="setting-range" min="1" max="10" step="1" value="3">
+                <p class="setting-hint" id="settingDetectionSmoothingHint">Quanto maior, menos a letra oscila na tela, com uma pequena demora para trocar.</p>
+              </div>
+            </div>
+          </details>
         </section>
 
         <!-- Section 2: Camera & Visuals -->
@@ -802,7 +840,6 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/lucide@0.575.0" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js" crossorigin="anonymous" defer></script>
   <script type="module" src="./assets/js/app.js"></script>
 </body>

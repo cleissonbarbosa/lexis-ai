@@ -31,19 +31,14 @@ import { createReverseTranslator } from "./core/reverse-translator.js";
 import { createPracticeController } from "./core/practice-mode.js";
 import { createConversationController } from "./core/conversation-mode.js";
 import { createCalibrationController } from "./core/calibration-debug.js";
+import { renderAllIcons } from "./core/icons.js";
 import { SIGN_GESTURES, SIGN_NUMBERS, SIGN_WORDS } from "./data/sign-gestures.js";
 import { suggestWords, applyWordSuggestion } from "./data/pt-dictionary.js";
 import { I18N } from "./data/i18n.js";
 
-// ─── Lucide Icons Helper ──────────────────────────────────────
-function refreshIcons(root = null) {
-  if (typeof lucide !== "undefined") {
-    if (root && typeof lucide.createIcons === "function") {
-      lucide.createIcons({ nodes: root ? [root] : undefined });
-    } else {
-      lucide.createIcons();
-    }
-  }
+// ─── Local Offline-Proof SVG Icons Helper ─────────────────────
+function refreshIcons(root = document) {
+  renderAllIcons(root || document);
 }
 
 const state = createInitialState(DEFAULT_SETTINGS);
@@ -323,6 +318,7 @@ function updateSentenceDisplay() {
   }
   renderWordSuggestions();
   syncActionButtons();
+  conversationController?.syncToolbarState?.();
 }
 
 function syncActionButtons() {
@@ -448,12 +444,14 @@ function removeLastWord() {
   updateSentenceDisplay();
 }
 
-function clearSentence() {
+function clearSentence({ silent = false } = {}) {
   if (!state.sentence.length) return;
   pushUndoState();
   state.sentence = "";
   updateSentenceDisplay();
-  showToastKey("toastTextCleared");
+  if (!silent) {
+    showToastKey("toastTextCleared");
+  }
 }
 
 function renderSessionSummary() {
@@ -857,8 +855,23 @@ async function initHandTracking() {
 }
 
 // ─── Tabs & Recognition Sub-Modes ─────────────────────────────
+function updateFullscreenTitle() {
+  if (!ui.fullscreenTitle) return;
+  const tabKeyMap = {
+    recognize: "tabRecognize",
+    translate: "tabTranslate",
+    practice: "tabPractice",
+    conversation: "tabConversation"
+  };
+  const activeLabel = t(tabKeyMap[state.activeTab] || "tabRecognize");
+  ui.fullscreenTitle.textContent = `${t("fullscreenTitle")} · ${activeLabel}`;
+}
+
 function switchTab(tabId) {
   state.activeTab = tabId;
+  const card = document.querySelector(".camera-card");
+  if (card) card.dataset.activeTab = tabId;
+
   const tabs = [ui.tabRecognize, ui.tabTranslate, ui.tabPractice, ui.tabConversation];
   tabs.forEach((btn) => {
     if (!btn) return;
@@ -875,10 +888,14 @@ function switchTab(tabId) {
   if (ui.translatePanel) ui.translatePanel.hidden = tabId !== "translate";
   if (ui.conversationPanel) ui.conversationPanel.hidden = tabId !== "conversation";
 
+  updateFullscreenTitle();
+
   if (tabId === "practice") {
     state.recognitionMode = "alphabet";
     syncRecognitionSubmodeUI();
     practiceController?.render();
+  } else {
+    document.querySelector(".side-panel-featured")?.classList.remove("practice-hidden-ref");
   }
   if (tabId === "translate") {
     reverseTranslator?.refresh();
@@ -960,10 +977,15 @@ function applyTranslations() {
   if (ui.btnBackspace) ui.btnBackspace.innerHTML = `<span class="btn-icon"><i data-lucide="delete" class="lucide-icon"></i></span> ${t("btnBackspace")}`;
   if (ui.btnSpace) ui.btnSpace.innerHTML = `<span class="btn-icon"><i data-lucide="space" class="lucide-icon"></i></span> ${t("btnSpace")}`;
   if (ui.btnClear) ui.btnClear.innerHTML = `<span class="btn-icon"><i data-lucide="trash-2" class="lucide-icon"></i></span> ${t("btnClear")}`;
-  if (ui.btnFullscreen) ui.btnFullscreen.innerHTML = `<span class="btn-icon"><i data-lucide="maximize" class="lucide-icon"></i></span> ${t("btnFullscreen")}`;
-  if (ui.btnExitFullscreen) ui.btnExitFullscreen.innerHTML = `<span class="btn-icon"><i data-lucide="x" class="lucide-icon"></i></span> ${t("btnExitFullscreen")}`;
+  if (ui.btnFullscreen) {
+    ui.btnFullscreen.setAttribute("title", t("btnFullscreen"));
+    ui.btnFullscreen.setAttribute("aria-label", t("btnFullscreen"));
+  }
+  if (ui.btnExitFullscreen) {
+    ui.btnExitFullscreen.innerHTML = `<span class="btn-icon"><i data-lucide="minimize-2" class="lucide-icon"></i></span> ${t("btnExitFullscreen")}`;
+  }
 
-  setText(ui.fullscreenTitle, "fullscreenTitle");
+  updateFullscreenTitle();
   setText(ui.btnUndoText, "btnUndo");
   setText(ui.btnCopyText, "btnCopy");
   setText(ui.btnSpeakText, state.isSpeaking ? "btnStopSpeak" : "btnSpeak");
@@ -1009,6 +1031,7 @@ function applyTranslations() {
   setText(ui.conversationTitle, "conversationTitle");
   setText(ui.conversationSubtitle, "conversationSubtitle");
   setText(ui.btnConvAddSignedText, "conversationAddSigned");
+  setText(ui.btnConvClearText, "btnConvClear");
   if (ui.convReplyInput) ui.convReplyInput.placeholder = t("conversationReplyPlaceholder");
   setText(ui.btnConvSendReplyText, "conversationSendReply");
   if (ui.btnDisplayRotate) {
@@ -1049,6 +1072,7 @@ function applyTranslations() {
   setText(ui.settingsSecAppearance, "settingsSecAppearance");
   setText(ui.settingsSecAdvanced, "settingsSecAdvanced");
   setText(ui.settingPresetsLabel, "settingPresets");
+  setText(ui.settingsFineTuningLabel, "settingsFineTuning");
   setText(ui.btnPresetBeginner, "presetBeginner");
   setText(ui.btnPresetBalanced, "presetBalanced");
   setText(ui.btnPresetFast, "presetFast");
@@ -1396,11 +1420,8 @@ function init() {
     ui,
     t,
     speakText: (txt) => textOutput.speakText(txt),
-    onAnimateInLibras: (txt) => {
-      switchTab("translate");
-      reverseTranslator.setText(txt, { autoPlay: true });
-    },
-    clearSentence
+    clearSentenceSilent: () => clearSentence({ silent: true }),
+    showToast
   });
   calibrationController = createCalibrationController({
     state,

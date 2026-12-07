@@ -127,6 +127,12 @@ export function createPracticeController({
         ui.practiceHintBox.hidden = true;
       }
     }
+
+    // Hide/dim sidebar reference card when practicing without hints so it doesn't spoil the quiz
+    const refPanel = document.querySelector(".side-panel-featured");
+    if (refPanel) {
+      refPanel.classList.toggle("practice-hidden-ref", state.activeTab === "practice" && !showHint);
+    }
   }
 
   function handleDetectionFrame({ letter, confidence, landmarks, handedness }) {

@@ -8,6 +8,8 @@
  * - Timestamped transcript collector with export to .srt, .txt, and .json
  */
 
+import { renderAllIcons } from "./icons.js";
+
 function formatSrtTime(sec) {
   const s = Math.max(0, sec);
   const hrs = Math.floor(s / 3600).toString().padStart(2, "0");
@@ -79,7 +81,7 @@ export function createVideoController({
       const iconName = v.paused ? "play" : "pause";
       ui.btnVideoPlayPause.innerHTML = `<i data-lucide="${iconName}" class="lucide-icon"></i>`;
       ui.btnVideoPlayPause.setAttribute("aria-label", v.paused ? t("reversePlay") : t("reversePause"));
-      if (typeof lucide !== "undefined") lucide.createIcons();
+      renderAllIcons(ui.btnVideoPlayPause);
     }
   }
 

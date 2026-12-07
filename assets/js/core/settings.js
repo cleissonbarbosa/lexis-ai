@@ -84,6 +84,22 @@ export function createSettingsController({
     ].forEach(updateRangeFill);
   }
 
+  function syncActivePresetUI() {
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      const p = SETTING_PRESETS[btn.dataset.preset];
+      const matches = Boolean(
+        p &&
+        state.holdDurationMs === p.holdDurationMs &&
+        Math.round(state.minConfidence * 100) === Math.round(p.minConfidence * 100) &&
+        Math.round(state.autoAddConfidence * 100) === Math.round(p.autoAddConfidence * 100) &&
+        state.cooldownMs === p.cooldownMs &&
+        state.detectionSmoothing === p.detectionSmoothing
+      );
+      btn.classList.toggle("active", matches);
+      btn.setAttribute("aria-pressed", String(matches));
+    });
+  }
+
   function renderSettingsValues() {
     if (ui.settingHoldDurationValue) ui.settingHoldDurationValue.textContent = `${(state.holdDurationMs / 1000).toFixed(1)}s`;
     if (ui.settingMinConfidenceValue) ui.settingMinConfidenceValue.textContent = `${Math.round(state.minConfidence * 100)}%`;
@@ -97,6 +113,7 @@ export function createSettingsController({
     }
     if (ui.settingTtsRateValue) ui.settingTtsRateValue.textContent = `${Number(state.ttsRate).toFixed(2)}x`;
     if (ui.settingSentenceFontSizeValue) ui.settingSentenceFontSizeValue.textContent = `${state.sentenceFontSize}%`;
+    syncActivePresetUI();
   }
 
   function applySettings(settings) {

@@ -28,3 +28,8 @@ test("applyWordSuggestion replaces trailing partial word cleanly", () => {
   assert.equal(applyWordSuggestion("BOM D", "DIA"), "BOM DIA ");
   assert.equal(applyWordSuggestion("OBRI", "OBRIGADO"), "OBRIGADO ");
 });
+
+test("Autocomplete ignores words finalized with punctuation", () => {
+  assert.deepEqual(suggestWords("OLÁ, TUDO BEM?", "pt-BR", 5), []);
+  assert.deepEqual(suggestWords("OBRIGADO!", "pt-BR", 5), []);
+});

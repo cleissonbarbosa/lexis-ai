@@ -142,13 +142,13 @@ function getIndexedDict(locale) {
  * for the trailing word fragment of a sentence.
  */
 export function suggestWords(sentence, locale = "pt-BR", limit = 5) {
-  if (!sentence || sentence.endsWith(" ")) {
+  if (!sentence || /[\s.,!?;:]$/.test(sentence)) {
     return [];
   }
 
   const parts = sentence.split(/\s+/);
   const current = parts[parts.length - 1];
-  if (!current || current.length < 1) {
+  if (!current || current.length < 1 || !/^[A-Za-zÀ-ÿ]+$/.test(current)) {
     return [];
   }
 
