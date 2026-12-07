@@ -3,7 +3,6 @@ export function getUIRefs(doc) {
 
   return {
     skipToContent: byId("skipToContent"),
-    privacyBadgeText: byId("privacyBadgeText"),
     loadingOverlay: byId("loadingOverlay"),
     loadingSubtitle: byId("loadingSubtitle"),
     loadFill: byId("loadFill"),
