@@ -204,6 +204,7 @@ const textOutput = createTextOutputController({
   state,
   getActiveSignLanguage,
   showToastKey,
+  t,
   onSpeakingChange: (speaking) => {
     if (ui.btnSpeakText) {
       ui.btnSpeakText.textContent = speaking ? t("btnStopSpeak") : t("btnSpeak");
@@ -216,7 +217,7 @@ function populateTtsVoices() {
   if (!ui.settingTtsVoice) return;
   const voices = textOutput.getAvailableVoices();
   const current = state.ttsVoice;
-  ui.settingTtsVoice.innerHTML = `<option value="">Padrão do sistema</option>`;
+  ui.settingTtsVoice.innerHTML = `<option value="">${t("ttsDefaultVoice")}</option>`;
   voices.forEach((v) => {
     const opt = document.createElement("option");
     opt.value = v.name;
@@ -931,6 +932,8 @@ function applyTranslations() {
     if (el) el.textContent = t(key, vars);
   };
 
+  setText(ui.skipToContent, "skipToContent");
+  setText(ui.privacyBadgeText, "privacyBadge");
   setText(ui.loadingSubtitle, "loadingSubtitle");
   setText(ui.brandTagline, "brandTagline");
   setText(ui.tabRecognizeText, "tabRecognize");
@@ -965,6 +968,7 @@ function applyTranslations() {
   setText(ui.btnCopyText, "btnCopy");
   setText(ui.btnSpeakText, state.isSpeaking ? "btnStopSpeak" : "btnSpeak");
   setText(ui.btnGiantDisplayText, "btnGiantDisplay");
+  setText(ui.btnExportMenuText, "btnExportMenu");
   setText(ui.btnSavePhraseText, "btnSavePhrase");
   setText(ui.btnExportImgText, "btnExportImg");
   setText(ui.btnExportBilingualText, "btnExportBilingual");
@@ -976,6 +980,7 @@ function applyTranslations() {
   updateStartButtonLabel();
 
   setText(ui.sentenceTitle, "sentenceTitle");
+  if (ui.sentenceInput) ui.sentenceInput.placeholder = t("sentencePlaceholder");
   if (ui.shortcutHint) ui.shortcutHint.innerHTML = t("shortcutHint");
 
   // Reverse translator, Practice, Conversation, Stats
@@ -983,7 +988,13 @@ function applyTranslations() {
   setText(ui.reverseSubtitle, "reverseSubtitle");
   if (ui.reverseInput) ui.reverseInput.placeholder = t("reversePlaceholder");
   setText(ui.btnReverseVoiceText, "reverseSpeakInput");
+  setText(ui.optReverseSlow, "reverseSpeedSlow");
+  setText(ui.optReverseNormal, "reverseSpeedNormal");
+  setText(ui.optReverseFast, "reverseSpeedFast");
   setText(ui.reverseLoopLabel, "reverseLoop");
+  if (ui.reverseActiveDesc && !ui.reverseInput?.value) {
+    ui.reverseActiveDesc.textContent = t("reverseEmptyDesc");
+  }
 
   setText(ui.btnPracticeModeLetters, "practiceModeLetters");
   setText(ui.btnPracticeModeWords, "practiceModeWords");
@@ -991,6 +1002,9 @@ function applyTranslations() {
   setText(ui.practiceStreakLabel, "practiceStreak");
   setText(ui.practiceShowHintLabel, "practiceShowHint");
   setText(ui.btnPracticeSkip, "practiceSkip");
+  if (ui.practiceCoaching && !state.isRunning) {
+    ui.practiceCoaching.textContent = t("practiceInitialCoaching");
+  }
 
   setText(ui.conversationTitle, "conversationTitle");
   setText(ui.conversationSubtitle, "conversationSubtitle");
@@ -1014,7 +1028,12 @@ function applyTranslations() {
   setText(ui.panelHistoryTitle, "panelHistoryTitle");
   setText(ui.panelReferenceTitle, "panelReferenceTitle");
   setText(ui.calibrationTitle, "calibrationTitle");
+  if (ui.calibrationLabelInput) ui.calibrationLabelInput.placeholder = t("calibrationPlaceholder");
+  if (ui.calibrationTelemetry && !state.isRunning) ui.calibrationTelemetry.textContent = t("calibrationWaiting");
   setText(ui.btnCalibrationCapture, "calibrationCapture");
+  setText(ui.btnCalibrationExport, "calibrationExport");
+  setText(ui.btnCalibrationImport, "calibrationImport");
+  setText(ui.btnCalibrationClear, "calibrationClear");
   setText(ui.panelHowToTitle, "panelHowToTitle");
   setText(ui.inst1, "inst1");
   setText(ui.inst2, "inst2");
@@ -1024,6 +1043,11 @@ function applyTranslations() {
   // Settings Modal labels
   setText(ui.settingsModalTitle, "settingsTitle");
   ui.btnCloseSettings?.setAttribute("aria-label", t("settingsClose"));
+  setText(ui.settingsSecRecognition, "settingsSecRecognition");
+  setText(ui.settingsSecCamera, "settingsSecCamera");
+  setText(ui.settingsSecHandsFree, "settingsSecHandsFree");
+  setText(ui.settingsSecAppearance, "settingsSecAppearance");
+  setText(ui.settingsSecAdvanced, "settingsSecAdvanced");
   setText(ui.settingPresetsLabel, "settingPresets");
   setText(ui.btnPresetBeginner, "presetBeginner");
   setText(ui.btnPresetBalanced, "presetBalanced");
@@ -1072,7 +1096,9 @@ function applyTranslations() {
   ui.btnThemeToggle?.setAttribute("title", t("themeToggle"));
   ui.btnSwitchCamera?.setAttribute("title", t("btnSwitchCamera"));
 
+  populateUiLocaleSelect();
   populateSignLanguageSelect();
+  populateTtsVoices();
   updateModeNote();
   updateSentenceDisplay();
   updateStats();
@@ -1103,13 +1129,15 @@ function populateSignLanguageSelect() {
 
 function populateUiLocaleSelect() {
   if (!ui.settingUiLanguage) return;
+  const current = state.uiLocale || "auto";
   ui.settingUiLanguage.innerHTML = "";
   for (const item of UI_LOCALES) {
     const opt = document.createElement("option");
     opt.value = item.id;
-    opt.textContent = item.label;
+    opt.textContent = item.id === "auto" ? t("uiLocaleAuto") : item.label;
     ui.settingUiLanguage.appendChild(opt);
   }
+  ui.settingUiLanguage.value = current;
 }
 
 function applySignLanguage(signLanguageId, { persist = true, notify = true } = {}) {

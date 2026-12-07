@@ -51,7 +51,8 @@ export function createTextOutputController({
   state,
   getActiveSignLanguage,
   showToastKey,
-  onSpeakingChange
+  onSpeakingChange,
+  t
 }) {
   let savedPhrases = [];
 
@@ -303,7 +304,8 @@ export function createTextOutputController({
     const lang = getActiveSignLanguage();
     c.font = "12px 'JetBrains Mono', monospace";
     c.fillStyle = state.darkMode ? "#8b847a" : "#78716c";
-    c.fillText(`${lang.label}${bilingual ? " · Cartão Bilíngue" : ""}`, 42, 78);
+    const bilingualTag = t ? t("bilingualCardTag") : "Cartão ilustrado";
+    c.fillText(`${lang.label}${bilingual ? ` · ${bilingualTag}` : ""}`, 42, 78);
 
     // Wrapped text
     c.font = `600 ${fontSize}px 'Fraunces', Georgia, serif`;
@@ -366,7 +368,7 @@ export function createTextOutputController({
     c.font = "11px 'JetBrains Mono', monospace";
     c.fillStyle = state.darkMode ? "#8b847a" : "#78716c";
     c.textAlign = "center";
-    c.fillText("lexis-ai · tudo no navegador, 100% privado", w / 2, h - 28);
+    c.fillText(t ? t("cardFooterTag") : "lexis-ai · tudo direto no navegador", w / 2, h - 28);
 
     const link = document.createElement("a");
     link.download = `lexis-ai-${bilingual ? "libras-" : ""}${Date.now()}.png`;

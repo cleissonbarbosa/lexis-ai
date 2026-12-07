@@ -6,7 +6,7 @@ export const MASTERY_STORAGE_KEY = "lexis-ai-practice-mastery";
 export const FALLBACK_LOCALE = "en";
 
 export const UI_LOCALES = [
-  { id: "auto", label: "Auto (idioma da língua de sinais)" },
+  { id: "auto", label: "Seguir língua de sinais" },
   { id: "pt-BR", label: "Português (Brasil)" },
   { id: "en", label: "English" },
   { id: "pt-PT", label: "Português (Portugal)" },
@@ -85,7 +85,7 @@ export const SIGN_LANGUAGES = [
     locale: "en",
     support: "experimental",
     available: true,
-    label: "BSL (British Sign Language — 2 mãos)"
+    label: "BSL (British Sign Language)"
   },
   {
     id: "lgp",

@@ -43,3 +43,14 @@ test("manifest.json icons all exist on disk", () => {
     assert.ok(fs.existsSync(filePath), `Manifest icon missing on disk: ${icon.src}`);
   }
 });
+
+test("PT-BR user-facing copy avoids developer jargon and unnatural calques", () => {
+  const ptValues = Object.values(I18N["pt-BR"]).join("\n");
+  const forbidden = ["fallback", "auto-adicionar", "Balanceado", "(TTS)", "dataset", "Pulso da Sessão", ">=", "—"];
+  for (const term of forbidden) {
+    assert.ok(
+      !ptValues.includes(term),
+      `Unnatural/jargon term "${term}" still present in pt-BR i18n copy`
+    );
+  }
+});

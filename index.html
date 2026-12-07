@@ -103,16 +103,16 @@
   </script>
 </head>
 <body>
-  <a href="#mainContent" class="skip-link">Pular para o conteúdo principal</a>
+  <a href="#mainContent" class="skip-link" id="skipToContent">Pular para o conteúdo principal</a>
 
   <div id="loadingOverlay" aria-live="polite">
     <div class="loading-inner">
       <div class="loading-logo">Lexis<span> AI</span></div>
-      <p class="loading-subtitle" id="loadingSubtitle">Preparando o reconhecimento de sinais no seu navegador</p>
+      <p class="loading-subtitle" id="loadingSubtitle">Preparando o reconhecimento de sinais no navegador</p>
       <div class="loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="loading-fill" id="loadFill"></div>
       </div>
-      <p class="loading-status" id="loadStatus">Preparando o ambiente...</p>
+      <p class="loading-status" id="loadStatus">Deixando tudo pronto...</p>
     </div>
   </div>
 
@@ -122,15 +122,11 @@
       <img class="brand-icon-dark" src="./assets/img/logo-hand-only-dark-mode.svg" alt="Lexis AI" width="44" height="38" fetchpriority="low">
       <div class="brand-copy">
         <h1 class="brand-name">Lexis<span class="brand-accent"> AI</span></h1>
-        <p class="brand-tagline" id="brandTagline">Estúdio de língua de sinais no navegador</p>
+        <p class="brand-tagline" id="brandTagline">Libras e língua de sinais em tempo real</p>
       </div>
     </div>
 
     <div class="header-actions">
-      <span class="privacy-chip" aria-hidden="true">
-        <i data-lucide="shield-check" class="lucide-icon"></i>
-        <span>100% local</span>
-      </span>
       <button class="icon-btn" id="btnThemeToggle" title="Alternar tema" aria-label="Alternar tema claro/escuro">
         <i data-lucide="moon" class="lucide-icon"></i>
       </button>
@@ -167,20 +163,20 @@
         <div id="cameraSection">
           <div class="stage-header">
             <div class="stage-heading">
-              <h2 id="cameraCardTitle">Câmera e Detecção</h2>
-              <p id="cameraCardSubtitle">Centralize a mão no quadro e mantenha o sinal firme por 1.5s.</p>
+              <h2 id="cameraCardTitle">Câmera e reconhecimento</h2>
+              <p id="cameraCardSubtitle">Centralize a mão no quadro e segure cada sinal por 1.5s.</p>
             </div>
             <div class="recognition-submodes" id="recognitionSubmodes" role="group" aria-label="Tipo de reconhecimento">
-              <button type="button" class="submode-pill active" id="btnModeAlphabet" data-rec-mode="alphabet">Alfabeto A-Z</button>
-              <button type="button" class="submode-pill" id="btnModeNumbers" data-rec-mode="numbers">Números 0-9</button>
-              <button type="button" class="submode-pill" id="btnModeWords" data-rec-mode="words">Sinais</button>
+              <button type="button" class="submode-pill active" id="btnModeAlphabet" data-rec-mode="alphabet">Alfabeto A–Z</button>
+              <button type="button" class="submode-pill" id="btnModeNumbers" data-rec-mode="numbers">Números 0–9</button>
+              <button type="button" class="submode-pill" id="btnModeWords" data-rec-mode="words">Sinais do dia a dia</button>
             </div>
           </div>
 
           <div class="mode-switcher">
             <label class="selector-field" for="signLanguageSelect">
-              <span id="signLanguageLabel">Língua de sinais ativa</span>
-              <select id="signLanguageSelect" class="select-input" aria-label="Selecionar língua de sinais"></select>
+              <span id="signLanguageLabel">Língua de sinais</span>
+              <select id="signLanguageSelect" class="select-input" aria-label="Escolher língua de sinais"></select>
             </label>
             <p class="mode-note" id="modeNote"></p>
           </div>
@@ -210,7 +206,7 @@
               <div class="practice-hint-box" id="practiceHintBox"></div>
             </div>
 
-            <p class="practice-coaching" id="practiceCoaching">Ligue a câmera e faça o sinal exibido acima.</p>
+            <p class="practice-coaching" id="practiceCoaching">Inicie a câmera e tente fazer o sinal mostrado acima.</p>
 
             <div class="practice-actions">
               <label class="practice-hint-toggle">
@@ -227,7 +223,7 @@
               <div class="camera-placeholder-mark" aria-hidden="true">
                 <i data-lucide="aperture" class="lucide-icon lucide-lg"></i>
               </div>
-              <p id="cameraPlaceholderText">Clique em <strong>Iniciar câmera</strong> para começar — ou arraste um vídeo aqui.</p>
+              <p id="cameraPlaceholderText">Clique em <strong>Iniciar câmera</strong> para começar, ou arraste um vídeo para cá.</p>
             </div>
 
             <video id="videoEl" class="mirrored" autoplay muted playsinline aria-label="Feed da câmera para reconhecimento de sinais"></video>
@@ -345,13 +341,13 @@
             <!-- Word Autocomplete / Spell-Correction Bar -->
             <div class="suggestions-bar" id="suggestionsBar" hidden aria-label="Sugestões de palavras"></div>
 
-            <textarea id="sentenceInput" class="sentence-input" rows="2" placeholder="Os sinais reconhecidos vão formando sua frase aqui — ou edite direto pelo teclado." aria-label="Palavra ou frase formada" aria-live="polite" spellcheck="false"></textarea>
+            <textarea id="sentenceInput" class="sentence-input" rows="2" placeholder="Os sinais reconhecidos aparecem aqui. Você também pode digitar ou corrigir direto no texto." aria-label="Sua frase" aria-live="polite" spellcheck="false"></textarea>
 
             <!-- Focused Output Bar + Progressive Disclosure Menu -->
             <div class="sentence-actions">
               <button class="btn btn-small btn-primary-soft" id="btnSpeak" disabled>
                 <span class="btn-icon"><i data-lucide="volume-2" class="lucide-icon"></i></span>
-                <span id="btnSpeakText">Falar</span>
+                <span id="btnSpeakText">Ouvir</span>
               </button>
               <button class="btn btn-small" id="btnCopy" disabled>
                 <span class="btn-icon"><i data-lucide="clipboard" class="lucide-icon"></i></span>
@@ -359,13 +355,13 @@
               </button>
               <button class="btn btn-small" id="btnGiantDisplay" disabled>
                 <span class="btn-icon"><i data-lucide="maximize-2" class="lucide-icon"></i></span>
-                <span id="btnGiantDisplayText">Tela Gigante</span>
+                <span id="btnGiantDisplayText">Tela grande</span>
               </button>
 
               <details class="action-menu" id="exportActionMenu">
                 <summary class="btn btn-small btn-ghost action-menu-trigger">
                   <span class="btn-icon"><i data-lucide="share" class="lucide-icon"></i></span>
-                  <span>Exportar &amp; Salvar</span>
+                  <span id="btnExportMenuText">Salvar e exportar</span>
                   <i data-lucide="chevron-down" class="lucide-icon chevron-icon"></i>
                 </summary>
                 <div class="action-menu-panel">
@@ -375,11 +371,11 @@
                   </button>
                   <button class="menu-item" id="btnExportBilingual" disabled>
                     <i data-lucide="sparkles" class="lucide-icon"></i>
-                    <span id="btnExportBilingualText">Cartão Bilíngue (Libras)</span>
+                    <span id="btnExportBilingualText">Cartão ilustrado (Libras)</span>
                   </button>
                   <button class="menu-item" id="btnExportImg" disabled>
                     <i data-lucide="image" class="lucide-icon"></i>
-                    <span id="btnExportImgText">Exportar imagem PNG</span>
+                    <span id="btnExportImgText">Salvar imagem PNG</span>
                   </button>
                   <button class="menu-item" id="btnExportTxt" disabled>
                     <i data-lucide="file-text" class="lucide-icon"></i>
@@ -433,9 +429,9 @@
               <i data-lucide="skip-forward" class="lucide-icon"></i>
             </button>
             <select id="reverseSpeed" class="select-input select-compact" aria-label="Velocidade">
-              <option value="1400">0.6x · Lento</option>
-              <option value="900" selected>1.0x · Normal</option>
-              <option value="550">1.6x · Rápido</option>
+              <option value="1400" id="optReverseSlow">0.6x · Lento</option>
+              <option value="900" id="optReverseNormal" selected>1.0x · Normal</option>
+              <option value="550" id="optReverseFast">1.6x · Rápido</option>
             </select>
             <label class="reverse-loop-label">
               <input type="checkbox" id="reverseLoop">
@@ -498,7 +494,7 @@
       <!-- Cohesive Bento Telemetry & History Well (recessed surface, not another identical card) -->
       <article class="side-well reveal reveal-3">
         <div class="panel-head-row">
-          <div class="panel-title" id="panelStatsTitle">Pulso da Sessão</div>
+          <div class="panel-title" id="panelStatsTitle">Sua sessão</div>
           <button type="button" class="link-btn" id="btnResetStats">Zerar</button>
         </div>
 
@@ -509,7 +505,7 @@
           </div>
           <div class="stat-box">
             <span class="stat-value" id="statConf">0%</span>
-            <span class="stat-label" id="statConfLabel">Confiança</span>
+            <span class="stat-label" id="statConfLabel">Precisão</span>
           </div>
           <div class="stat-box">
             <span class="stat-value" id="statLpm">0</span>
@@ -529,22 +525,22 @@
 
         <div class="well-divider"></div>
 
-        <div class="panel-title panel-subtitle" id="panelHistoryTitle">Histórico recente</div>
+        <div class="panel-title panel-subtitle" id="panelHistoryTitle">Últimos sinais</div>
         <div class="history-row" id="historyRow">
-          <span class="muted" id="historyEmpty">Seus sinais vão aparecer aqui conforme você sinaliza.</span>
+          <span class="muted" id="historyEmpty">Os sinais que você fizer vão aparecer aqui.</span>
         </div>
         <div class="detection-timeline" id="detectionTimeline"></div>
       </article>
 
       <!-- Developer Calibration & Telemetry Card (hidden unless Debug Mode enabled) -->
       <article class="side-panel calibration-card reveal reveal-3" id="calibrationCard" hidden>
-        <div class="panel-title" id="calibrationTitle">Calibração e Telemetria</div>
-        <pre class="calibration-telemetry" id="calibrationTelemetry">Aguardando câmera...</pre>
+        <div class="panel-title" id="calibrationTitle">Calibração pessoal</div>
+        <pre class="calibration-telemetry" id="calibrationTelemetry">Inicie a câmera para ver os dados da mão...</pre>
         <div class="calibration-controls">
-          <input type="text" id="calibrationLabelInput" class="text-input text-input-sm" maxlength="12" placeholder="Sinal (ex: A, S, M)">
-          <button type="button" class="btn btn-primary btn-small" id="btnCalibrationCapture">Gravar amostra</button>
+          <input type="text" id="calibrationLabelInput" class="text-input text-input-sm" maxlength="12" placeholder="Sinal (ex.: A, S, M)">
+          <button type="button" class="btn btn-primary btn-small" id="btnCalibrationCapture">Gravar exemplo</button>
         </div>
-        <p class="setting-hint" id="calibrationStats">0 amostras calibradas (0 sinais)</p>
+        <p class="setting-hint" id="calibrationStats">0 exemplos gravados (0 sinais)</p>
         <div class="calibration-actions">
           <button type="button" class="btn btn-small" id="btnCalibrationExport">Exportar JSON</button>
           <button type="button" class="btn btn-small" id="btnCalibrationImport">Importar JSON</button>
@@ -556,21 +552,21 @@
       <!-- Progressive Disclosure Guide (quiet, expandable so returning users aren't cluttered) -->
       <details class="guide-disclosure reveal reveal-4">
         <summary class="guide-summary">
-          <span class="panel-title" id="panelHowToTitle">Como tirar melhor proveito</span>
+          <span class="panel-title" id="panelHowToTitle">Dicas rápidas</span>
           <i data-lucide="chevron-down" class="lucide-icon chevron-icon"></i>
         </summary>
         <ol class="instructions">
-          <li id="inst1">Inicie a câmera e libere a permissão no navegador.</li>
-          <li id="inst2">Mantenha a mão centralizada dentro do enquadramento, com boa luz.</li>
-          <li id="inst3">Segure o sinal por ~1.5s para confirmar automaticamente (ou use o modo mãos livres).</li>
-          <li id="inst4">Toque nas sugestões de palavras para escrever mais rápido, ouça em voz alta ou gere um cartão em Libras.</li>
+          <li id="inst1">Inicie a câmera e libere o acesso quando o navegador pedir.</li>
+          <li id="inst2">Mantenha a mão no centro do quadro, em um lugar bem iluminado.</li>
+          <li id="inst3">Segure o sinal por cerca de 1.5s para confirmar sozinho, ou ative os atalhos com as mãos.</li>
+          <li id="inst4">Toque nas sugestões acima do texto para completar palavras rápido, ouvir em voz alta ou salvar um cartão em Libras.</li>
         </ol>
       </details>
     </aside>
   </main>
 
   <footer class="site-footer reveal reveal-4">
-    <p id="footerText">Tudo acontece no seu dispositivo — nenhum vídeo ou áudio sai do navegador.</p>
+    <p id="footerText">Tudo funciona direto no seu navegador. Nenhum vídeo ou áudio é enviado para servidores.</p>
     <nav class="footer-links" aria-label="Links do projeto">
       <a href="https://github.com/cleissonbarbosa/lexis-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-sep" aria-hidden="true">·</span>
@@ -617,13 +613,13 @@
       <div class="modal-body">
         <!-- Section 1: Quick Presets & Detection -->
         <section class="settings-section">
-          <h3 class="settings-section-title">Ritmo e Reconhecimento</h3>
+          <h3 class="settings-section-title" id="settingsSecRecognition">Ritmo e leitura</h3>
 
           <div class="setting-group">
             <span class="setting-label" id="settingPresetsLabel">Perfis rápidos</span>
             <div class="preset-buttons">
               <button type="button" class="btn btn-small" data-preset="beginner" id="btnPresetBeginner">Iniciante</button>
-              <button type="button" class="btn btn-small" data-preset="balanced" id="btnPresetBalanced">Balanceado</button>
+              <button type="button" class="btn btn-small" data-preset="balanced" id="btnPresetBalanced">Equilibrado</button>
               <button type="button" class="btn btn-small" data-preset="fast" id="btnPresetFast">Rápido</button>
             </div>
           </div>
@@ -634,53 +630,53 @@
               <span class="setting-value" id="settingHoldDurationValue">1.5s</span>
             </label>
             <input type="range" id="settingHoldDuration" class="setting-range" min="500" max="5000" step="100" value="1500">
-            <p class="setting-hint" id="settingHoldDurationHint">Quanto tempo segurar o sinal para adicioná-lo automaticamente.</p>
+            <p class="setting-hint" id="settingHoldDurationHint">Por quanto tempo segurar o sinal até ele entrar na frase.</p>
           </div>
 
           <div class="setting-group">
             <label class="setting-label" for="settingMinConfidence">
-              <span id="settingMinConfidenceLabel">Confiança mínima</span>
+              <span id="settingMinConfidenceLabel">Sensibilidade da leitura</span>
               <span class="setting-value" id="settingMinConfidenceValue">65%</span>
             </label>
             <input type="range" id="settingMinConfidence" class="setting-range" min="30" max="95" step="5" value="65">
-            <p class="setting-hint" id="settingMinConfidenceHint">Confiança mínima para considerar uma detecção válida.</p>
+            <p class="setting-hint" id="settingMinConfidenceHint">Valores menores reagem mais rápido; maiores evitam leituras acidentais.</p>
           </div>
 
           <div class="setting-group">
             <label class="setting-label" for="settingAutoAddConfidence">
-              <span id="settingAutoAddConfidenceLabel">Confiança para auto-adicionar</span>
+              <span id="settingAutoAddConfidenceLabel">Exigência para confirmar</span>
               <span class="setting-value" id="settingAutoAddConfidenceValue">70%</span>
             </label>
             <input type="range" id="settingAutoAddConfidence" class="setting-range" min="40" max="98" step="2" value="70">
-            <p class="setting-hint" id="settingAutoAddConfidenceHint">Confiança mínima para auto-adicionar (sempre >= confiança mínima).</p>
+            <p class="setting-hint" id="settingAutoAddConfidenceHint">Certeza mínima antes de adicionar o sinal automaticamente.</p>
           </div>
 
           <div class="setting-group">
             <label class="setting-label" for="settingCooldown">
-              <span id="settingCooldownLabel">Intervalo entre adições</span>
+              <span id="settingCooldownLabel">Pausa entre sinais</span>
               <span class="setting-value" id="settingCooldownValue">0.9s</span>
             </label>
             <input type="range" id="settingCooldown" class="setting-range" min="200" max="3000" step="100" value="900">
-            <p class="setting-hint" id="settingCooldownHint">Pausa após confirmar um sinal antes de aceitar o próximo.</p>
+            <p class="setting-hint" id="settingCooldownHint">Breve intervalo depois de confirmar um sinal antes de ler o próximo.</p>
           </div>
 
           <div class="setting-group">
             <label class="setting-label" for="settingDetectionSmoothing">
-              <span id="settingDetectionSmoothingLabel">Suavização</span>
-              <span class="setting-value" id="settingDetectionSmoothingValue">3 frames</span>
+              <span id="settingDetectionSmoothingLabel">Estabilidade</span>
+              <span class="setting-value" id="settingDetectionSmoothingValue">3 níveis</span>
             </label>
             <input type="range" id="settingDetectionSmoothing" class="setting-range" min="1" max="10" step="1" value="3">
-            <p class="setting-hint" id="settingDetectionSmoothingHint">Frames consecutivos para estabilizar o sinal. Maior = mais estável.</p>
+            <p class="setting-hint" id="settingDetectionSmoothingHint">Quanto maior, menos a letra oscila na tela, com uma pequena demora para trocar.</p>
           </div>
         </section>
 
         <!-- Section 2: Camera & Visuals -->
         <section class="settings-section">
-          <h3 class="settings-section-title">Câmera e Enquadramento</h3>
+          <h3 class="settings-section-title" id="settingsSecCamera">Câmera e visualização</h3>
 
           <div class="setting-grid-2">
             <div class="setting-group">
-              <label class="setting-label" for="settingDominantHand" id="settingDominantHandLabel">Mão dominante</label>
+              <label class="setting-label" for="settingDominantHand" id="settingDominantHandLabel">Mão principal</label>
               <select id="settingDominantHand" class="select-input">
                 <option value="auto" id="optDominantAuto">Automático</option>
                 <option value="Right" id="optDominantRight">Mão direita</option>
@@ -688,11 +684,11 @@
               </select>
             </div>
             <div class="setting-group">
-              <label class="setting-label" for="settingCameraQuality" id="settingCameraQualityLabel">Qualidade</label>
+              <label class="setting-label" for="settingCameraQuality" id="settingCameraQualityLabel">Qualidade do vídeo</label>
               <select id="settingCameraQuality" class="select-input">
-                <option value="eco" id="optQualityEco">Econômico (480p)</option>
-                <option value="balanced" id="optQualityBalanced" selected>Balanceado (720p)</option>
-                <option value="high" id="optQualityHigh">Alto (1080p)</option>
+                <option value="eco" id="optQualityEco">Econômica (480p)</option>
+                <option value="balanced" id="optQualityBalanced" selected>Padrão (720p)</option>
+                <option value="high" id="optQualityHigh">Alta (1080p)</option>
               </select>
             </div>
           </div>
@@ -703,11 +699,11 @@
               <label class="toggle-switch"><input type="checkbox" id="settingMirrorCamera"><span class="toggle-slider"></span></label>
             </div>
             <div class="setting-toggle-row">
-              <span class="setting-label" id="settingShowSkeletonLabel">Exibir esqueleto da mão</span>
+              <span class="setting-label" id="settingShowSkeletonLabel">Mostrar linhas da mão</span>
               <label class="toggle-switch"><input type="checkbox" id="settingShowSkeleton"><span class="toggle-slider"></span></label>
             </div>
             <div class="setting-toggle-row">
-              <span class="setting-label" id="settingShowFramingGuideLabel">Exibir guia de enquadramento</span>
+              <span class="setting-label" id="settingShowFramingGuideLabel">Mostrar guia de enquadramento</span>
               <label class="toggle-switch"><input type="checkbox" id="settingShowFramingGuide"><span class="toggle-slider"></span></label>
             </div>
           </div>
@@ -715,33 +711,33 @@
 
         <!-- Section 3: Hands-Free & Speech -->
         <section class="settings-section">
-          <h3 class="settings-section-title">Mãos Livres e Voz</h3>
+          <h3 class="settings-section-title" id="settingsSecHandsFree">Mãos livres e voz</h3>
 
           <div class="setting-group">
             <label class="setting-label" for="settingHandsFreeSpace">
-              <span id="settingHandsFreeSpaceLabel">Espaço automático por pausa</span>
-              <span class="setting-value" id="settingHandsFreeSpaceValue">Off</span>
+              <span id="settingHandsFreeSpaceLabel">Espaço ao baixar a mão</span>
+              <span class="setting-value" id="settingHandsFreeSpaceValue">Desativado</span>
             </label>
             <input type="range" id="settingHandsFreeSpace" class="setting-range" min="0" max="4000" step="500" value="0">
-            <p class="setting-hint" id="settingHandsFreeSpaceHint">Insere espaço quando a mão sai do quadro por este tempo (0 = desativado).</p>
+            <p class="setting-hint" id="settingHandsFreeSpaceHint">Coloca um espaço se você tirar a mão da câmera por esse tempo (0 desativa).</p>
             <div class="setting-toggle-row">
-              <span class="setting-label" id="settingHandsFreeGesturesLabel">Gestos de comando</span>
+              <span class="setting-label" id="settingHandsFreeGesturesLabel">Atalhos com as mãos</span>
               <label class="toggle-switch"><input type="checkbox" id="settingHandsFreeGestures"><span class="toggle-slider"></span></label>
             </div>
-            <p class="setting-hint" id="settingHandsFreeGesturesHint">Palma aberta da outra mão = Espaço; arraste rápido para a esquerda = Apagar.</p>
+            <p class="setting-hint" id="settingHandsFreeGesturesHint">Palma aberta da outra mão adiciona espaço; deslizar rápido para a esquerda apaga.</p>
           </div>
 
           <div class="setting-group">
             <div class="setting-toggle-row">
-              <span class="setting-label" id="settingAutoSpeakWordLabel">Falar ao concluir palavra</span>
+              <span class="setting-label" id="settingAutoSpeakWordLabel">Ler cada palavra pronta</span>
               <label class="toggle-switch"><input type="checkbox" id="settingAutoSpeakWord"><span class="toggle-slider"></span></label>
             </div>
-            <label class="setting-label" for="settingTtsVoice" id="settingTtsVoiceLabel">Voz de leitura (TTS)</label>
+            <label class="setting-label" for="settingTtsVoice" id="settingTtsVoiceLabel">Voz da leitura</label>
             <select id="settingTtsVoice" class="select-input">
-              <option value="">Padrão do sistema</option>
+              <option value="">Padrão do aparelho</option>
             </select>
             <label class="setting-label" for="settingTtsRate">
-              <span id="settingTtsRateLabel">Velocidade da fala</span>
+              <span id="settingTtsRateLabel">Velocidade da leitura</span>
               <span class="setting-value" id="settingTtsRateValue">0.95x</span>
             </label>
             <input type="range" id="settingTtsRate" class="setting-range" min="0.5" max="1.6" step="0.05" value="0.95">
@@ -750,10 +746,10 @@
 
         <!-- Section 4: Appearance, Language & Accessibility -->
         <section class="settings-section">
-          <h3 class="settings-section-title">Aparência e Acessibilidade</h3>
+          <h3 class="settings-section-title" id="settingsSecAppearance">Visual e acessibilidade</h3>
 
           <div class="setting-group">
-            <label class="setting-label" for="settingUiLanguage" id="settingUiLanguageLabel">Idioma da interface</label>
+            <label class="setting-label" for="settingUiLanguage" id="settingUiLanguageLabel">Idioma do aplicativo</label>
             <select id="settingUiLanguage" class="select-input"></select>
           </div>
 
@@ -767,20 +763,20 @@
               <label class="toggle-switch"><input type="checkbox" id="settingHighContrast"><span class="toggle-slider"></span></label>
             </div>
             <div class="setting-toggle-row">
-              <span class="setting-label" id="settingSoundFeedbackLabel">Feedback sonoro</span>
+              <span class="setting-label" id="settingSoundFeedbackLabel">Avisos sonoros</span>
               <label class="toggle-switch"><input type="checkbox" id="settingSoundFeedback"><span class="toggle-slider"></span></label>
             </div>
-            <p class="setting-hint" id="settingSoundFeedbackHint">Emitir um som discreto ao confirmar um sinal.</p>
+            <p class="setting-hint" id="settingSoundFeedbackHint">Toca um som suave quando um sinal é adicionado.</p>
             <div class="setting-toggle-row">
-              <span class="setting-label" id="settingHapticFeedbackLabel">Vibração tátil (mobile)</span>
+              <span class="setting-label" id="settingHapticFeedbackLabel">Vibrar ao confirmar</span>
               <label class="toggle-switch"><input type="checkbox" id="settingHapticFeedback"><span class="toggle-slider"></span></label>
             </div>
-            <p class="setting-hint" id="settingHapticFeedbackHint">Vibrar brevemente ao confirmar um sinal — útil para pessoas surdas.</p>
+            <p class="setting-hint" id="settingHapticFeedbackHint">Dá uma leve vibração no celular quando o sinal entra na frase.</p>
           </div>
 
           <div class="setting-group">
             <label class="setting-label" for="settingSentenceFontSize">
-              <span id="settingSentenceFontSizeLabel">Tamanho da fonte da frase</span>
+              <span id="settingSentenceFontSizeLabel">Tamanho do texto da frase</span>
               <span class="setting-value" id="settingSentenceFontSizeValue">100%</span>
             </label>
             <input type="range" id="settingSentenceFontSize" class="setting-range" min="85" max="160" step="5" value="100">
@@ -789,13 +785,13 @@
 
         <!-- Section 5: Developer / Calibration -->
         <section class="settings-section">
-          <h3 class="settings-section-title">Avançado</h3>
+          <h3 class="settings-section-title" id="settingsSecAdvanced">Avançado</h3>
           <div class="setting-group">
             <div class="setting-toggle-row">
-              <span class="setting-label" id="settingDebugModeLabel">Modo Calibração / Telemetria</span>
+              <span class="setting-label" id="settingDebugModeLabel">Modo de calibração</span>
               <label class="toggle-switch"><input type="checkbox" id="settingDebugMode"><span class="toggle-slider"></span></label>
             </div>
-            <p class="setting-hint" id="settingDebugModeHint">Exibe telemetria em tempo real e permite gravar amostras pessoais de calibração.</p>
+            <p class="setting-hint" id="settingDebugModeHint">Mostra os dados da mão ao vivo e permite gravar seus próprios exemplos.</p>
           </div>
         </section>
 

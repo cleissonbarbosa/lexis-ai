@@ -2,6 +2,8 @@ export function getUIRefs(doc) {
   const byId = (id) => doc.getElementById(id);
 
   return {
+    skipToContent: byId("skipToContent"),
+    privacyBadgeText: byId("privacyBadgeText"),
     loadingOverlay: byId("loadingOverlay"),
     loadingSubtitle: byId("loadingSubtitle"),
     loadFill: byId("loadFill"),
@@ -95,6 +97,7 @@ export function getUIRefs(doc) {
     btnSpeakText: byId("btnSpeakText"),
     btnGiantDisplay: byId("btnGiantDisplay"),
     btnGiantDisplayText: byId("btnGiantDisplayText"),
+    btnExportMenuText: byId("btnExportMenuText"),
     btnSavePhrase: byId("btnSavePhrase"),
     btnSavePhraseText: byId("btnSavePhraseText"),
     btnExportImg: byId("btnExportImg"),
@@ -124,6 +127,9 @@ export function getUIRefs(doc) {
     btnReversePlay: byId("btnReversePlay"),
     btnReverseNext: byId("btnReverseNext"),
     reverseSpeed: byId("reverseSpeed"),
+    optReverseSlow: byId("optReverseSlow"),
+    optReverseNormal: byId("optReverseNormal"),
+    optReverseFast: byId("optReverseFast"),
     reverseLoop: byId("reverseLoop"),
     reverseLoopLabel: byId("reverseLoopLabel"),
     reverseStrip: byId("reverseStrip"),
@@ -206,6 +212,11 @@ export function getUIRefs(doc) {
     settingsOverlay: byId("settingsOverlay"),
     settingsModalTitle: byId("settingsModalTitle"),
     btnCloseSettings: byId("btnCloseSettings"),
+    settingsSecRecognition: byId("settingsSecRecognition"),
+    settingsSecCamera: byId("settingsSecCamera"),
+    settingsSecHandsFree: byId("settingsSecHandsFree"),
+    settingsSecAppearance: byId("settingsSecAppearance"),
+    settingsSecAdvanced: byId("settingsSecAdvanced"),
     settingPresetsLabel: byId("settingPresetsLabel"),
     btnPresetBeginner: byId("btnPresetBeginner"),
     btnPresetBalanced: byId("btnPresetBalanced"),

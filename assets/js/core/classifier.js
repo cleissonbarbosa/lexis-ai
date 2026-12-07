@@ -1017,7 +1017,7 @@ const LETTER_FINGER_TARGETS = {
 export function getGestureFeedback(lms, targetLetter, signLanguageId = "libras", locale = "pt-BR", options = {}) {
   const isEn = locale === "en";
   if (!lms || lms.length < 21 || !targetLetter) {
-    return isEn ? "Position your hand inside the frame." : "Posicione a mão dentro do quadro.";
+    return isEn ? "Place your hand inside the frame." : "Mostre a mão dentro do quadro.";
   }
 
   const f = extractHandFeatures(lms, options);
@@ -1025,10 +1025,10 @@ export function getGestureFeedback(lms, targetLetter, signLanguageId = "libras",
 
   // Distance/framing feedback first
   if (f.distances.palmScale < 0.08) {
-    return isEn ? "Move your hand closer to the camera." : "Aproxime mais a mão da câmera.";
+    return isEn ? "Bring your hand a bit closer." : "Aproxime um pouco mais a mão da câmera.";
   }
   if (f.distances.palmScale > 0.36) {
-    return isEn ? "Move your hand slightly further back." : "Afaste um pouco a mão da câmera.";
+    return isEn ? "Pull your hand slightly back." : "Afaste um pouco a mão da câmera.";
   }
 
   if (target) {
@@ -1040,10 +1040,10 @@ export function getGestureFeedback(lms, targetLetter, signLanguageId = "libras",
       const expected = target[finger];
       const actual = f[finger].extended;
       if (expected && !actual) {
-        return isEn ? `Extend your ${names[finger]}.` : `Estenda o ${names[finger]}.`;
+        return isEn ? `Lift your ${names[finger]}.` : `Levante o ${names[finger]}.`;
       }
       if (!expected && actual) {
-        return isEn ? `Fold down your ${names[finger]}.` : `Abaixe/dobre o ${names[finger]}.`;
+        return isEn ? `Fold down your ${names[finger]}.` : `Dobre o ${names[finger]}.`;
       }
     }
   }
@@ -1051,43 +1051,43 @@ export function getGestureFeedback(lms, targetLetter, signLanguageId = "libras",
   // Specific refinements for tricky pairs
   const upper = targetLetter.toUpperCase();
   if (upper === "U" && f.distances.indexMiddle >= 0.42) {
-    return isEn ? "Keep index and middle fingers close together." : "Junte os dedos indicador e médio.";
+    return isEn ? "Keep your index and middle fingers together." : "Junte bem o indicador e o dedo médio.";
   }
   if (upper === "V" && f.distances.indexMiddle < 0.42) {
-    return isEn ? "Spread your index and middle fingers apart." : "Separe os dedos indicador e médio em V.";
+    return isEn ? "Open your index and middle fingers into a V." : "Abra um pouco o indicador e o dedo médio em V.";
   }
   if (upper === "R" && !f.indexMiddleCrossed) {
-    return isEn ? "Cross your index and middle fingers." : "Cruze os dedos indicador e médio.";
+    return isEn ? "Cross your index and middle fingers." : "Cruze o indicador com o dedo médio.";
   }
   if (upper === "O" && !f.thumbTouchingIndex) {
-    return isEn ? "Touch your thumb and index fingertips to form an O." : "Encoste a ponta do polegar no indicador formando um O.";
+    return isEn ? "Touch your thumb and index fingertips to close the O." : "Encoste a ponta do polegar no indicador para fechar o O.";
   }
   if (upper === "C" && f.thumbTouchingIndex) {
-    return isEn ? "Open a small gap between thumb and index for C." : "Abra um pouco o espaço entre o polegar e o indicador.";
+    return isEn ? "Leave a small gap between thumb and index for C." : "Abra um espacinho entre o polegar e o indicador.";
   }
   if (upper === "Ç") {
-    return isEn ? "Hold C and move slightly downward or shake." : "Faça a forma de C com um leve movimento para baixo ou tremor.";
+    return isEn ? "Hold C and shake gently or move slightly down." : "Mantenha o C e faça um leve tremor para os lados ou para baixo.";
   }
   if (upper === "J") {
-    return isEn ? "Trace a J curve downward with your pinky." : "Desenhe a curva do J no ar com o mindinho.";
+    return isEn ? "Draw a J curve in the air with your pinky." : "Desenhe a curva de um J no ar com o mindinho.";
   }
   if (upper === "Z") {
-    return isEn ? "Trace a Z zig-zag in the air with your index." : "Desenhe um Z no ar com o indicador.";
+    return isEn ? "Trace a Z in the air with your index finger." : "Desenhe um Z no ar com o indicador.";
   }
   if (upper === "H" && signLanguageId === "libras") {
-    return isEn ? "Rotate your wrist gently with fingers in V." : "Faça uma leve rotação do pulso com os dedos em V.";
+    return isEn ? "Give your wrist a gentle turn with fingers in a V." : "Gire o pulso de leve com os dedos em V.";
   }
   if (upper === "K" && signLanguageId === "libras") {
-    return isEn ? "Lift the hand upward slightly." : "Mova a mão levemente para cima.";
+    return isEn ? "Move your hand slightly upward." : "Suba um pouco a mão.";
   }
   if (upper === "Q" && !f.index.pointingDown) {
     return isEn ? "Point your index finger downward." : "Aponte o indicador para baixo.";
   }
   if (upper === "P" && signLanguageId === "libras" && !f.index.pointingSideways) {
-    return isEn ? "Tilt your hand horizontally (sideways)." : "Incline a mão na horizontal (para o lado).";
+    return isEn ? "Turn your hand sideways." : "Deite a mão de lado na horizontal.";
   }
 
-  return isEn ? "Almost there! Keep your hand steady." : "Quase lá! Ajuste levemente o ângulo e mantenha firme.";
+  return isEn ? "Almost there! Adjust the angle slightly and hold." : "Quase lá! Gire um pouco a mão e segure firme.";
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

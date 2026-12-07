@@ -93,7 +93,7 @@ export function createSettingsController({
     if (ui.settingHandsFreeSpaceValue) {
       ui.settingHandsFreeSpaceValue.textContent = state.handsFreeSpaceMs > 0
         ? `${(state.handsFreeSpaceMs / 1000).toFixed(1)}s`
-        : "Off";
+        : t("offLabel");
     }
     if (ui.settingTtsRateValue) ui.settingTtsRateValue.textContent = `${Number(state.ttsRate).toFixed(2)}x`;
     if (ui.settingSentenceFontSizeValue) ui.settingSentenceFontSizeValue.textContent = `${state.sentenceFontSize}%`;

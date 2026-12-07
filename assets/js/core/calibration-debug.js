@@ -28,7 +28,7 @@ export function createCalibrationController({ state, ui, mlClassifier, t, showTo
     if (!state.debugMode || !ui.calibrationTelemetry) return;
 
     if (!features) {
-      ui.calibrationTelemetry.textContent = `Backend: ${backend || "—"} | Sem mão detectada`;
+      ui.calibrationTelemetry.textContent = `Backend: ${backend || "—"} | ${t("detectedNoHand")}`;
       return;
     }
 
@@ -56,7 +56,7 @@ export function createCalibrationController({ state, ui, mlClassifier, t, showTo
     ui.btnCalibrationCapture?.addEventListener("click", () => {
       const label = (ui.calibrationLabelInput?.value || "").trim().toUpperCase();
       if (!label) {
-        showToast("Informe o sinal/letra alvo para gravar.");
+        showToast(t("calibrationNeedLabel"));
         return;
       }
       if (!state.lastLandmarks) {
@@ -76,7 +76,7 @@ export function createCalibrationController({ state, ui, mlClassifier, t, showTo
 
       if (ok) {
         renderStats();
-        showToast(`Amostra "${label}" gravada!`);
+        showToast(t("calibrationSaved", { label }));
       }
     });
 
@@ -103,9 +103,9 @@ export function createCalibrationController({ state, ui, mlClassifier, t, showTo
         const text = await file.text();
         const count = mlClassifier.importJSON(text);
         renderStats();
-        showToast(`${count} amostras importadas!`);
+        showToast(t("calibrationImported", { count }));
       } catch {
-        showToast("Arquivo JSON inválido.");
+        showToast(t("calibrationInvalidJson"));
       }
       e.target.value = "";
     });
@@ -113,7 +113,7 @@ export function createCalibrationController({ state, ui, mlClassifier, t, showTo
     ui.btnCalibrationClear?.addEventListener("click", () => {
       mlClassifier.clearSamples();
       renderStats();
-      showToast("Amostras removidas.");
+      showToast(t("calibrationCleared"));
     });
   }
 

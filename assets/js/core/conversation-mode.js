@@ -40,7 +40,7 @@ export function createConversationController({
       meta.className = "conv-meta";
 
       const timeEl = document.createElement("span");
-      timeEl.textContent = `${msg.role === "signer" ? "Libras" : "Texto"} · ${msg.time}`;
+      timeEl.textContent = `${msg.role === "signer" ? t("convRoleSigner") : t("convRoleText")} · ${msg.time}`;
       meta.appendChild(timeEl);
 
       const actSpeak = document.createElement("button");
