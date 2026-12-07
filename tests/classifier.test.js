@@ -206,3 +206,49 @@ test("Per-finger corrective coaching gives actionable feedback", () => {
   const tip = getGestureFeedback(fist, "L", "libras", "pt-BR");
   assert.match(tip, /indicador|polegar/i);
 });
+
+test("Authentic Libras geometry: F vs T (thumb outside vs inside folded index) and downward M vs N", () => {
+  // F: middle, ring, pinky up; index folded; thumb outside index (farther from middleMcp)
+  const fHand = makeHand({ index: "curled", middle: "extended", ring: "extended", pinky: "extended", thumb: "touchIndex" });
+  fHand[4] = { x: fHand[6].x - 0.025, y: fHand[6].y, z: -0.02 }; // radial/outside of index PIP
+  assert.equal(classifyGesture(fHand, "libras", { handedness: "Right" }).letter, "F");
+
+  // T: middle, ring, pinky up; index folded; thumb tucked INSIDE toward middleMcp
+  const tHand = makeHand({ index: "curled", middle: "extended", ring: "extended", pinky: "extended", thumb: "betweenIM" });
+  tHand[4] = { x: (tHand[5].x + tHand[9].x) / 2, y: tHand[5].y - 0.01, z: -0.02 };
+  assert.equal(classifyGesture(tHand, "libras", { handedness: "Right" }).letter, "T");
+
+  // M (Libras): index, middle, ring straight pointing downward
+  const mHand = makeHand({ index: "extended", middle: "extended", ring: "extended", pinky: "curled", thumb: "folded", spread: 0.0, rotation: Math.PI });
+  assert.equal(classifyGesture(mHand, "libras", { handedness: "Right" }).letter, "M");
+
+  // N (Libras): index, middle straight pointing downward (ring curled)
+  const nHand = makeHand({ index: "extended", middle: "extended", ring: "curled", pinky: "curled", thumb: "folded", spread: 0.0, rotation: Math.PI });
+  assert.equal(classifyGesture(nHand, "libras", { handedness: "Right" }).letter, "N");
+});
+
+test("Natural Libras L with upward-angled thumb and Ç wrist-pronation tremble", () => {
+  // L with thumb angled ~40 deg upward-outward (real-world signing)
+  const lHand = makeHand({ index: "extended", thumb: "extended", spread: 0.0 });
+  lHand[3] = { x: lHand[2].x - 0.045, y: lHand[2].y - 0.032, z: -0.015 };
+  lHand[4] = { x: lHand[2].x - 0.088, y: lHand[2].y - 0.068, z: -0.015 };
+  assert.equal(classifyGesture(lHand, "libras", { handedness: "Right" }).letter, "L");
+
+  // Ç wrist-tremble oscillation (palmNormal.x oscillating back and forth)
+  const tracker = createTrajectoryTracker(30);
+  const baseLms = makeHand({ index: "curved", middle: "curved", ring: "curved", pinky: "curved", thumb: "cOpen" });
+  const baseFeatures = extractHandFeatures(baseLms, { handedness: "Right" });
+  const normalSeq = [
+    { x: 0.35, y: 0.03, z: -0.94 },
+    { x: 0.85, y: 0.02, z: -0.52 },
+    { x: 0.38, y: 0.04, z: -0.92 },
+    { x: 0.82, y: 0.04, z: -0.57 },
+    { x: 0.34, y: 0.05, z: -0.94 },
+    { x: 0.80, y: 0.04, z: -0.60 }
+  ];
+  normalSeq.forEach((pn, i) => {
+    tracker.push({ ...baseFeatures, palmNormal: pn }, 1000 + i * 200);
+  });
+  const motion = tracker.analyze();
+  assert.equal(motion.isCedillaMotion, true, "Expected pronation-supination tremble to trigger isCedillaMotion");
+});

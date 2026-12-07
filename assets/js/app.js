@@ -186,7 +186,7 @@ function updateStartButtonLabel() {
   if (!ui.btnStart) return;
   if (state.isStartingCamera) {
     ui.btnStart.innerHTML = `<span class="btn-icon"><i data-lucide="loader" class="lucide-icon lucide-spin"></i></span> ${t("btnStarting")}`;
-  } else if (state.isRunning) {
+  } else if (state.isRunning && !state.isVideoMode) {
     ui.btnStart.innerHTML = `<span class="btn-icon"><i data-lucide="square" class="lucide-icon"></i></span> ${t("btnStop")}`;
   } else {
     ui.btnStart.innerHTML = `<span class="btn-icon"><i data-lucide="play" class="lucide-icon"></i></span> ${t("btnStart")}`;
@@ -1205,6 +1205,7 @@ function toggleCamera() {
   audioController.ensureContext();
   if (state.isVideoMode) {
     videoController.stopVideoDetection();
+    cameraController.startCamera();
     return;
   }
   if (state.isRunning) {

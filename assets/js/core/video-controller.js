@@ -255,6 +255,13 @@ export function createVideoController({
       if (!state.isVideoMode) return;
       ui.video.currentTime = Number(ui.videoSeek.value);
       updatePlaybackUI();
+      if (ui.video.paused) {
+        ui.video.addEventListener("seeked", async () => {
+          if (state.isVideoMode) {
+            await handTracker.processFrame(ui.video, performance.now());
+          }
+        }, { once: true });
+      }
     });
 
     ui.videoSpeedSelect?.addEventListener("change", () => {

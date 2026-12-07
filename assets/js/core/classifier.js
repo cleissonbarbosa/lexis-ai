@@ -59,9 +59,9 @@ function isFingerExtended(wrist, mcp, pip, dip, tip, palmSize) {
   const mcpTip = dist3d(tip, mcp);
   const mcpPip = dist3d(pip, mcp);
 
-  const straightByAngle = pipAngle > 2.25 && dipAngle > 2.15;
-  const extendedRadially = tipWrist > pipWrist * 1.12 && mcpTip > mcpPip * 1.35;
-  const straightHorizontalOrDown = pipAngle > 2.35 && tipWrist > palmSize * 1.05;
+  const straightByAngle = pipAngle > 2.42 && dipAngle > 2.35;
+  const extendedRadially = tipWrist > pipWrist * 1.14 && mcpTip > mcpPip * 1.45;
+  const straightHorizontalOrDown = pipAngle > 2.60 && dipAngle > 2.55 && tipWrist > palmSize * 1.05 && mcpTip > mcpPip * 1.55;
 
   return (straightByAngle && extendedRadially) || straightHorizontalOrDown;
 }
@@ -124,10 +124,10 @@ export function extractHandFeatures(lms, options = {}) {
   const pinkyCurl = fingerJointAngle(pinkyMcp, pinkyPip, pinkyTip);
   const indexDipAngle = fingerJointAngle(indexPip, indexDip, indexTip);
 
-  // Hooked index (X in Libras/ASL): PIP somewhat raised, DIP bent into a hook
+  // Hooked index (X in Libras/ASL): PIP raised relative to curled middle/ring, DIP bent into a hook
   const indexHooked = !indexExtended
-    && indexCurl > 1.15 && indexCurl < 2.35
-    && indexDipAngle < 2.2
+    && indexCurl > 1.0 && indexCurl < 2.55
+    && indexDipAngle < 2.25
     && norm(dist3d(indexPip, wrist)) > norm(dist3d(indexMcp, wrist)) * 1.05;
 
   // Scale-normalized pairwise distances (ratios relative to palmScale)
@@ -145,17 +145,27 @@ export function extractHandFeatures(lms, options = {}) {
   const indexTipToPalm = norm(dist3d(indexTip, wrist));
   const thumbTipToWrist = norm(dist3d(thumbTip, wrist));
 
-  // Directional vectors for index & middle fingers (orientation-aware!)
+  // Directional vectors & normalized downward reach (orientation-aware for M, N, P, Q)
   const indexDir = vec(indexMcp, indexTip);
   const indexLen = Math.hypot(indexDir.x, indexDir.y) || 1e-4;
   const indexPointingSideways = Math.abs(indexDir.x) / indexLen > 0.72 && Math.abs(indexDir.y) / indexLen < 0.65;
   const indexPointingDown = indexDir.y / indexLen > 0.62;
   const indexPointingUp = indexDir.y / indexLen < -0.58;
+  const indexDy = indexDir.y / palmScale;
 
   const middleDir = vec(middleMcp, middleTip);
   const middleLen = Math.hypot(middleDir.x, middleDir.y) || 1e-4;
   const middlePointingSideways = Math.abs(middleDir.x) / middleLen > 0.72 && Math.abs(middleDir.y) / middleLen < 0.65;
   const middlePointingDown = middleDir.y / middleLen > 0.62;
+  const middleDy = middleDir.y / palmScale;
+
+  const ringDir = vec(ringMcp, ringTip);
+  const ringLen = Math.hypot(ringDir.x, ringDir.y) || 1e-4;
+  const ringPointingDown = ringDir.y / ringLen > 0.62;
+  const ringDy = ringDir.y / palmScale;
+
+  const pinkyDir = vec(pinkyMcp, pinkyTip);
+  const pinkyDy = pinkyDir.y / palmScale;
 
   const thumbDir = vec(thumbMcp, thumbTip);
   const thumbLen = Math.hypot(thumbDir.x, thumbDir.y) || 1e-4;
@@ -179,7 +189,7 @@ export function extractHandFeatures(lms, options = {}) {
   // Crossed fingers detection for R (index & middle tips swapped horizontally relative to MCPs)
   const mcpOrder = Math.sign(indexMcp.x - middleMcp.x);
   const tipOrder = Math.sign(indexTip.x - middleTip.x);
-  const indexMiddleCrossed = (mcpOrder !== 0 && tipOrder !== 0 && mcpOrder !== tipOrder) || indexMiddle < 0.22;
+  const indexMiddleCrossed = (mcpOrder !== 0 && tipOrder !== 0 && mcpOrder !== tipOrder) || indexMiddle < 0.13;
 
   // Thumb position relative to knuckles (S posture vs tucked)
   const minKnuckleY = Math.min(indexMcp.y, middleMcp.y, ringMcp.y, pinkyMcp.y);
@@ -216,7 +226,8 @@ export function extractHandFeatures(lms, options = {}) {
       dipAngle: indexDipAngle,
       pointingSideways: indexPointingSideways,
       pointingDown: indexPointingDown,
-      pointingUp: indexPointingUp
+      pointingUp: indexPointingUp,
+      dy: indexDy
     },
     middle: {
       extended: middleExtended,
@@ -225,10 +236,11 @@ export function extractHandFeatures(lms, options = {}) {
       pip: middlePip,
       mcp: middleMcp,
       pointingSideways: middlePointingSideways,
-      pointingDown: middlePointingDown
+      pointingDown: middlePointingDown,
+      dy: middleDy
     },
-    ring: { extended: ringExtended, curl: ringCurl, tip: ringTip, mcp: ringMcp, pip: ringPip },
-    pinky: { extended: pinkyExtended, curl: pinkyCurl, tip: pinkyTip, mcp: pinkyMcp, pip: pinkyPip },
+    ring: { extended: ringExtended, curl: ringCurl, tip: ringTip, mcp: ringMcp, pip: ringPip, pointingDown: ringPointingDown, dy: ringDy },
+    pinky: { extended: pinkyExtended, curl: pinkyCurl, tip: pinkyTip, mcp: pinkyMcp, pip: pinkyPip, dy: pinkyDy },
     distances: {
       thumbIndex,
       thumbMiddle,
@@ -268,7 +280,7 @@ export function extractHandFeatures(lms, options = {}) {
 // ─────────────────────────────────────────────────────────────────────────────
 // Temporal Trajectory Tracker for Dynamic Signs (Ç, H, J, K, X, Z + Words)
 // ─────────────────────────────────────────────────────────────────────────────
-export function createTrajectoryTracker(maxFrames = 24) {
+export function createTrajectoryTracker(maxFrames = 30) {
   let history = [];
 
   function push(features, timestamp = Date.now()) {
@@ -284,8 +296,8 @@ export function createTrajectoryTracker(maxFrames = 24) {
       palmScale: features.distances.palmScale
     });
 
-    // Keep recent 1.4s window and cap by maxFrames
-    const cutoff = timestamp - 1400;
+    // Keep recent 2.0s window and cap by maxFrames
+    const cutoff = timestamp - 2000;
     while (history.length > maxFrames || (history.length > 0 && history[0].ts < cutoff)) {
       history.shift();
     }
@@ -338,14 +350,18 @@ export function createTrajectoryTracker(maxFrames = 24) {
     let indexReversalsX = 0;
     let wristReversalsX = 0;
     let wristReversalsY = 0;
+    let palmRotReversals = 0;
     let lastDirIndexX = 0;
     let lastDirWristX = 0;
     let lastDirWristY = 0;
+    let lastDirNormalX = 0;
     let totalIndexPathX = 0;
     let totalWristPathX = 0;
+    let totalPalmRotPath = 0;
     let minPinkyY = Infinity;
     let maxPinkyY = -Infinity;
     let maxPinkyYIdx = 0;
+    let maxPalmRotFromFirst = 0;
 
     for (let i = 1; i < history.length; i++) {
       const prev = history[i - 1];
@@ -374,6 +390,36 @@ export function createTrajectoryTracker(maxFrames = 24) {
         lastDirWristY = dir;
       }
 
+      // Track pronation/supination wrist tremble (crucial for Libras Ç!)
+      const stepDot = Math.max(
+        -1,
+        Math.min(
+          1,
+          prev.palmNormal.x * curr.palmNormal.x +
+          prev.palmNormal.y * curr.palmNormal.y +
+          prev.palmNormal.z * curr.palmNormal.z
+        )
+      );
+      totalPalmRotPath += Math.acos(stepDot);
+      const stepNx = curr.palmNormal.x - prev.palmNormal.x;
+      if (Math.abs(stepNx) > 0.14) {
+        const dir = Math.sign(stepNx);
+        if (lastDirNormalX !== 0 && dir !== lastDirNormalX) palmRotReversals++;
+        lastDirNormalX = dir;
+      }
+
+      const fromFirstDot = Math.max(
+        -1,
+        Math.min(
+          1,
+          first.palmNormal.x * curr.palmNormal.x +
+          first.palmNormal.y * curr.palmNormal.y +
+          first.palmNormal.z * curr.palmNormal.z
+        )
+      );
+      const rotFromFirst = Math.acos(fromFirstDot);
+      if (rotFromFirst > maxPalmRotFromFirst) maxPalmRotFromFirst = rotFromFirst;
+
       if (curr.pinkyTip.y < minPinkyY) minPinkyY = curr.pinkyTip.y;
       if (curr.pinkyTip.y > maxPinkyY) {
         maxPinkyY = curr.pinkyTip.y;
@@ -381,7 +427,7 @@ export function createTrajectoryTracker(maxFrames = 24) {
       }
     }
 
-    // Palm normal rotation delta (for H)
+    // Palm normal rotation delta (for H & J)
     const dotN = Math.max(
       -1,
       Math.min(
@@ -391,29 +437,34 @@ export function createTrajectoryTracker(maxFrames = 24) {
         first.palmNormal.z * last.palmNormal.z
       )
     );
-    const palmRotationDelta = Math.acos(dotN);
+    const palmRotationDelta = Math.max(Math.acos(dotN), maxPalmRotFromFirst);
 
     // Specific dynamic motion signatures
-    // J: pinky moves down then curves sideways/upward
+    // J: pinky moves down then curves sideways/upward OR rotates wrist sharply while tracing hook
     const pinkyDrop = (maxPinkyY - first.pinkyTip.y) / scale;
+    const pinkySpanY = (maxPinkyY - minPinkyY) / scale;
     const pinkyCurveAfterDrop = maxPinkyYIdx > 1 && maxPinkyYIdx < history.length - 1
       && (Math.abs(last.pinkyTip.x - history[maxPinkyYIdx].pinkyTip.x) / scale > 0.25
         || (maxPinkyY - last.pinkyTip.y) / scale > 0.12);
     const isJMotion = (pinkyDrop > 0.42 && (Math.abs(dxPinky) > 0.30 || pinkyCurveAfterDrop))
-      || (dyPinky > 0.55 && Math.abs(dxPinky) > 0.35);
+      || (dyPinky > 0.55 && Math.abs(dxPinky) > 0.35)
+      || (palmRotationDelta > 0.65 && pinkySpanY > 0.35);
 
-    // Z: index zig-zags horizontally (>= 2 reversals) while descending
-    const isZMotion = indexReversalsX >= 2 && totalIndexPathX > 1.1 && dyIndex > 0.22;
+    // Z: index zig-zags horizontally while descending
+    const isZMotion = (indexReversalsX >= 2 && totalIndexPathX > 0.90 && dyIndex > 0.18)
+      || (indexReversalsX >= 1 && totalIndexPathX > 1.25 && dyIndex > 0.35);
 
-    // Ç: C handshape with quick lateral shake OR downward drop
+    // Ç: C handshape with quick lateral shake, wrist pronation-supination tremble, OR downward drop
     const isCedillaMotion = (wristReversalsX >= 2 && totalWristPathX > 0.55)
+      || (palmRotReversals >= 1 && totalPalmRotPath > 0.55)
+      || (totalPalmRotPath > 0.95)
       || (dyWrist > 0.55 && Math.abs(dxWrist) < 0.45);
 
-    // H: wrist rotation without big upward thrust
-    const isHRotation = palmRotationDelta > 0.52 && dyWrist > -0.45;
+    // H: clear wrist rotation without big upward thrust
+    const isHRotation = palmRotationDelta > 0.42 && dyWrist > -0.45;
 
-    // K: clear upward lift of wrist/hand
-    const isKUpward = dyWrist < -0.50;
+    // K: clear upward lift of wrist/hand without wrist rotation
+    const isKUpward = dyWrist < -0.45 || (dyWrist < -0.10 && palmRotationDelta < 0.30);
 
     // X: pulling backward (positive z or horizontal retract)
     const isXPull = dzWrist > 0.25 || Math.abs(dxWrist) > 0.45;
@@ -467,10 +518,24 @@ function classifyLibras(f, motion = null) {
   const onlyIndex = f.index.extended && !f.middle.extended && !f.ring.extended && !f.pinky.extended;
   const onlyPinky = !f.index.extended && !f.middle.extended && !f.ring.extended && f.pinky.extended;
 
+  const avgFourCurl = (f.index.curl + f.middle.curl + f.ring.curl + f.pinky.curl) / 4;
+  const isCProfileArc = !f.thumb.extended
+    && !f.thumbTouchingIndex
+    && f.distances.thumbIndex > 0.65 && f.distances.thumbIndex < 1.65
+    && f.distances.thumbPalm > 0.58
+    && Math.abs(f.distances.thumbIndex - f.distances.thumbMiddle) < 0.22
+    && f.distances.indexMiddle < 0.26 && f.distances.middleRing < 0.26
+    && avgFourCurl > 1.55 && avgFourCurl < 2.72
+    && f.middle.curl > 1.45 && f.ring.curl > 1.45;
+
+  const indexFoldedForFT = !f.index.extended
+    || (f.distances.thumbIndex < 0.40 && f.distances.indexMiddle > 0.85 && f.index.dy > f.middle.dy + 0.55);
+
   // ── B ──────────────────────────────────────────────────────────────
-  if (fourFingersUp && !f.thumb.extended) {
+  // 4 dedos retos e estendidos com polegar dobrado na palma (diferente do arco em C/Ç e do F)
+  if (fourFingersUp && !f.thumb.extended && !isCProfileArc && !indexFoldedForFT && avgFourCurl > 2.70 && f.distances.thumbPalm < 0.65) {
     add("B", f.fingersTight ? 0.94 : 0.82);
-  } else if (fourFingersUp && f.thumb.extended && f.fingersTight) {
+  } else if (fourFingersUp && f.thumb.extended && f.fingersTight && !indexFoldedForFT && avgFourCurl > 2.75) {
     add("B", 0.64);
   }
 
@@ -478,27 +543,32 @@ function classifyLibras(f, motion = null) {
   {
     const noFullyExtended = !f.index.extended && !f.middle.extended;
     const thumbIndexOk = f.distances.thumbIndex > 0.55 && f.distances.thumbIndex < 1.85;
-    const indexCurlOk = f.index.curl > 0.65 && f.index.curl < 2.55;
-    const middleCurlOk = f.middle.curl > 0.50 && f.middle.curl < 2.60;
+    const indexCurlOk = f.index.curl > 1.20 && f.index.curl < 2.65;
+    const middleCurlOk = f.middle.curl > 1.25 && f.middle.curl < 2.65;
     const notO = !f.thumbTouchingIndex;
     const notA = !(f.thumb.extended && f.thumbAboveKnuckles && f.index.curl < 1.1);
-    if (noFullyExtended && thumbIndexOk && indexCurlOk && middleCurlOk && notO && notA && f.extCount <= 1) {
+    const classicC = noFullyExtended && thumbIndexOk && indexCurlOk && middleCurlOk && notO && notA && f.extCount <= 1;
+    if (isCProfileArc || classicC) {
       if (motion?.isCedillaMotion) {
-        add("Ç", 0.91);
+        add("Ç", 0.92);
         add("C", 0.72);
       } else {
-        add("C", 0.85);
+        add("C", 0.87);
         add("Ç", 0.70);
       }
     }
   }
 
   // ── D / Z ──────────────────────────────────────────────────────────
-  if (onlyIndex && !f.index.pointingSideways && !f.index.pointingDown) {
-    if (motion?.isZMotion && !f.thumb.extended) {
-      add("Z", 0.92);
-      add("D", 0.62);
-    } else if (!f.thumb.extended) {
+  const indexActiveForZ = !f.middle.extended && !f.ring.extended && !f.pinky.extended && !f.thumb.extended
+    && (f.index.extended || (f.index.curl > 2.0 && f.distances.indexMiddle > 0.55));
+  if (motion?.isZMotion && indexActiveForZ && !f.index.pointingDown) {
+    add("Z", 0.94);
+    add("D", 0.60);
+  } else if (onlyIndex && !f.index.pointingDown && !f.index.pointingSideways && !f.thumb.extended) {
+    const looksLikeG = f.thumb.curl > 2.45 && f.thumb.pointingUp
+      && f.distances.thumbToIndexPip < 0.64 && f.distances.thumbMiddle > 0.70;
+    if (!looksLikeG) {
       if (f.thumbTouchingMiddle || f.distances.thumbMiddle < 0.55) add("D", 0.90);
       else if (f.distances.thumbIndex < 0.75) add("D", 0.79);
       else add("D", 0.71);
@@ -506,38 +576,54 @@ function classifyLibras(f, motion = null) {
     }
   }
 
-  // ── F ──────────────────────────────────────────────────────────────
-  // Em Libras: indicador dobrado, polegar no lado externo do indicador;
-  // médio, anelar e mindinho estendidos.
-  if (f.middle.extended && f.ring.extended && f.pinky.extended && !f.index.extended) {
-    const thumbNearIndexSide = f.distances.thumbToIndexPip < 0.75 || f.distances.thumbToIndexMcp < 0.82;
-    if (thumbNearIndexSide) add("F", 0.93);
-    else if (f.distances.thumbIndex < 0.90) add("F", 0.83);
+  // ── F / T (Libras) ─────────────────────────────────────────────────
+  // Em Libras, tanto F quanto T têm médio, anelar e mindinho estendidos e indicador dobrado:
+  //  - F: polegar encostado no LADO EXTERNO do indicador (mais afastado do centro da palma)
+  //  - T: polegar enfiado pelo LADO INTERNO do indicador (próximo ao middleMcp / entre indicador e médio)
+  if (f.middle.extended && f.ring.extended && f.pinky.extended && indexFoldedForFT) {
+    const thumbNearIndexSide = f.distances.thumbToIndexPip < 0.75 || f.distances.thumbToIndexMcp < 0.82 || f.distances.thumbIndex < 0.85;
+    if (thumbNearIndexSide) {
+      const thumbInside = f.distances.thumbPalm < 0.43 || (f.thumbBetweenIndexMiddle && f.distances.thumbToIndexMcp < 0.42);
+      if (thumbInside) {
+        add("T", 0.92);
+        add("F", 0.65);
+      } else {
+        add("F", 0.93);
+        add("T", 0.62);
+      }
+    }
   }
 
   // ── G ──────────────────────────────────────────────────────────────
-  // Em Libras: indicador e polegar apontando para cima, próximos (diferente do L)
-  if (onlyIndex && f.thumb.extended && f.thumb.pointingUp && !f.index.pointingDown && !f.index.pointingSideways) {
-    if (f.distances.thumbIndex < 1.25) add("G", 0.89);
+  // Em Libras: indicador para cima e polegar reto apontando para cima, colado ao lado do indicador (diferente de L e D)
+  if (onlyIndex && !f.index.pointingDown && !f.index.pointingSideways) {
+    const thumbParallelUp = f.thumb.curl > 2.45 && f.thumb.pointingUp
+      && f.distances.thumbToIndexPip < 0.66
+      && f.distances.thumbMiddle > 0.68
+      && f.distances.thumbIndex < 1.40;
+    if (thumbParallelUp || (f.thumb.extended && f.thumb.pointingUp && !f.thumb.pointingSideways && f.distances.thumbIndex < 1.25)) {
+      add("G", 0.90);
+    }
   }
 
   // ── H / K ──────────────────────────────────────────────────────────
-  // Mesma postura base em V com polegar entre indicador e médio;
-  // movimento diferencia H (rotação) de K (impulso para cima).
-  if (twoFingersUp && f.thumb.extended && !f.index.pointingSideways && !f.index.pointingDown) {
-    if (f.thumbBetweenIndexMiddle) {
-      if (motion?.isKUpward) {
-        add("K", 0.92);
-        add("H", 0.74);
-      } else if (motion?.isHRotation) {
-        add("H", 0.92);
-        add("K", 0.74);
-      } else {
-        add("H", 0.83);
-        add("K", 0.80);
-      }
-    } else if (f.distances.indexMiddle > 0.38) {
-      add("K", motion?.isKUpward ? 0.92 : 0.84);
+  // Mesma postura base em V com polegar encaixado entre indicador e médio (polegar pode não disparar thumb.extended).
+  // H gira o pulso (palmRotationDelta / palma lateral); K mantém a palma frontal e sobe levemente.
+  const hasHKThumb = f.thumbBetweenIndexMiddle
+    || f.distances.thumbToMiddlePip < 0.36
+    || (f.thumb.extended && f.distances.indexMiddle > 0.38);
+  if (twoFingersUp && !f.index.pointingSideways && !f.index.pointingDown && hasHKThumb) {
+    const palmRotatedSideways = Math.abs(f.palmNormal.x) > 0.55;
+    const middleTiltedForward = Math.abs(f.index.dy) - Math.abs(f.middle.dy) > 0.42;
+    if (motion?.isHRotation || palmRotatedSideways) {
+      add("H", 0.93);
+      add("K", 0.72);
+    } else if (motion?.isKUpward || middleTiltedForward) {
+      add("K", motion?.isKUpward ? 0.92 : 0.88);
+      add("H", 0.76);
+    } else {
+      add("H", 0.84);
+      add("K", 0.80);
     }
   }
 
@@ -554,45 +640,72 @@ function classifyLibras(f, motion = null) {
   }
 
   // ── L ──────────────────────────────────────────────────────────────
-  // Indicador para cima, polegar perpendicular (para o lado)
+  // Indicador para cima, polegar aberto para o lado (mesmo levemente inclinado para cima)
   if (onlyIndex && f.thumb.extended && !f.index.pointingSideways && !f.index.pointingDown) {
-    if (f.distances.thumbIndex > 0.78 && !f.thumb.pointingUp) {
-      add("L", 0.91);
+    const thumbSplayedOut = f.distances.thumbToIndexPip > 0.68 || f.thumb.pointingSideways;
+    if (f.distances.thumbIndex > 0.78 && thumbSplayedOut) {
+      add("L", 0.92);
+    }
+  }
+
+  // ── M / N (Libras autêntica: dedos retos apontando para BAIXO) ────
+  // Em Libras: M = 3 dedos (indicador, médio, anelar) para baixo; N = 2 dedos (indicador, médio) para baixo.
+  const downCluster = !f.thumb.extended
+    && !f.pinky.extended
+    && f.index.pointingDown && f.middle.pointingDown
+    && f.index.curl > 2.50 && f.middle.curl > 2.50
+    && f.index.dy > 0.55 && f.middle.dy > 0.70
+    && f.distances.indexMiddle < 0.60;
+  if (downCluster) {
+    const ringReachesDown = (f.ring.extended && f.ring.pointingDown)
+      || (f.ring.dy >= f.index.dy + 0.04 && f.ring.dy > 0.75);
+    if (ringReachesDown) {
+      add("M", 0.91);
+      add("N", 0.66);
+    } else {
+      add("N", 0.90);
+      add("M", 0.65);
     }
   }
 
   // ── O ──────────────────────────────────────────────────────────────
-  if ((noFingersUp || f.extCount <= 1) && f.thumbTouchingIndex && f.distances.thumbPalm > 0.30 && !f.thumb.extended) {
-    add("O", 0.87);
+  if (!f.index.extended && !f.middle.extended && !f.ring.extended && !downCluster
+    && f.thumbTouchingIndex && f.distances.thumbPalm > 0.45 && !f.thumb.extended) {
+    add("O", 0.90);
   }
 
   // ── P ──────────────────────────────────────────────────────────────
-  // Em Libras: indicador e médio apontando horizontalmente (sideways) com polegar entre eles
-  if (twoFingersUp && f.index.pointingSideways && (f.thumb.extended || f.thumbBetweenIndexMiddle)) {
-    add("P", 0.88);
+  // Em Libras: indicador horizontal para o lado e médio para baixo/horizontal com polegar encostado na falange do médio
+  const librasSideP = f.index.extended && f.index.pointingSideways && !f.ring.extended && !f.pinky.extended
+    && f.middle.pointingDown && f.middle.curl > 2.15 && f.distances.thumbToMiddlePip < 0.45;
+  if ((twoFingersUp && f.index.pointingSideways && (f.thumb.extended || f.thumbBetweenIndexMiddle)) || librasSideP) {
+    add("P", 0.90);
   }
 
   // ── Q ──────────────────────────────────────────────────────────────
-  // Em Libras: indicador (e polegar) apontando para BAIXO — agora funcional graças à extensão invariante à orientação!
-  if (onlyIndex && f.index.pointingDown) {
-    add("Q", f.thumb.extended || f.thumb.pointingDown ? 0.89 : 0.78);
+  // Em Libras: apenas indicador apontando para BAIXO (distinto de M/N onde médio acompanha junto para baixo)
+  if (onlyIndex && f.index.pointingDown && !downCluster) {
+    add("Q", f.thumb.extended || f.thumb.pointingDown ? 0.89 : 0.80);
   }
 
   // ── R ──────────────────────────────────────────────────────────────
-  if (twoFingersUp && !f.index.pointingSideways && !f.index.pointingDown && f.indexMiddleCrossed && !f.thumb.extended) {
+  if (twoFingersUp && !f.index.pointingSideways && !f.index.pointingDown && f.indexMiddleCrossed
+    && !f.thumb.extended && !hasHKThumb && !motion?.isHRotation) {
     add("R", 0.91);
   }
 
   // ── U ──────────────────────────────────────────────────────────────
-  if (twoFingersUp && !f.index.pointingSideways && !f.index.pointingDown && !f.thumb.extended && !f.indexMiddleCrossed) {
-    if (f.distances.indexMiddle >= 0.16 && f.distances.indexMiddle < 0.42) {
-      add("U", 0.88);
+  if (twoFingersUp && !f.index.pointingSideways && !f.index.pointingDown && !f.thumb.extended
+    && !f.indexMiddleCrossed && !hasHKThumb) {
+    if (f.distances.indexMiddle < 0.40) {
+      add("U", 0.89);
     }
   }
 
   // ── V ──────────────────────────────────────────────────────────────
-  if (twoFingersUp && !f.index.pointingSideways && !f.index.pointingDown && !f.thumb.extended && !f.indexMiddleCrossed) {
-    if (f.distances.indexMiddle >= 0.42) {
+  if (twoFingersUp && !f.index.pointingSideways && !f.index.pointingDown && !f.thumb.extended
+    && !f.indexMiddleCrossed && !hasHKThumb) {
+    if (f.distances.indexMiddle >= 0.40) {
       add("V", 0.90);
     }
   }
@@ -604,8 +717,10 @@ function classifyLibras(f, motion = null) {
   }
 
   // ── X ──────────────────────────────────────────────────────────────
-  if (f.index.hooked && !f.middle.extended && !f.ring.extended && !f.pinky.extended && !f.thumb.extended) {
-    add("X", motion?.isXPull ? 0.92 : 0.83);
+  const indexRaisedOverMiddle = f.index.dy < f.middle.dy - 0.15;
+  if (f.index.hooked && !f.middle.extended && !f.ring.extended && !f.pinky.extended
+    && !f.thumb.extended && indexRaisedOverMiddle) {
+    add("X", motion?.isXPull ? 0.92 : 0.86);
   }
 
   // ── Y ──────────────────────────────────────────────────────────────
@@ -613,40 +728,43 @@ function classifyLibras(f, motion = null) {
     add("Y", 0.93);
   }
 
-  // ── Punho fechado: A / E / M / N / S / T ──────────────────────────
-  if (noFingersUp) {
-    // T (Libras): indicador dobrado sobre o polegar (polegar no lado interno do indicador)
-    const indexCurled = f.index.curl < 2.2;
-    if (indexCurled && f.distances.thumbToIndexPip < 0.62 && !f.thumbBetweenIndexMiddle && !f.thumb.extended) {
-      add("T", 0.86);
-    } else if (f.index.hooked && f.distances.thumbIndex < 0.72 && !f.thumbBetweenIndexMiddle) {
-      add("T", 0.82);
-    }
-
+  // ── Punho fechado: A / E / S (+ fallback fechado para M / N / T) ──
+  if (noFingersUp && !downCluster) {
     // A: punho fechado, polegar estendido ao lado do indicador
     if (f.thumb.extended && !f.thumbBetweenIndexMiddle) {
       add("A", f.distances.thumbPalm > 0.55 ? 0.90 : 0.78);
     }
 
-    if (!f.thumb.extended && !f.thumbBetweenIndexMiddle) {
+    if (!f.thumb.extended) {
       const ti = f.distances.thumbIndex;
       const tm = f.distances.thumbMiddle;
       const tr = f.distances.thumbRing;
 
-      // E: dedos dobrados sobre a palma, polegar encostado na frente de todos
-      if (ti < 0.48 && tm < 0.58 && tr < 0.80) add("E", 0.87);
-
-      // M: polegar sob 3 dedos (indicador, médio, anelar)
-      if (tm < 0.78 && tr < 0.95 && ti < 0.85 && f.thumbBelowPips) add("M", 0.82);
-
-      // N: polegar sob 2 dedos (indicador e médio)
-      if (tm < 0.78 && tr >= 0.80 && ti < 0.85 && f.thumbBelowPips) add("N", 0.76);
-
-      // S: punho fechado, polegar SOBRE os dedos (acima das falanges)
-      if (f.thumbAboveKnuckles && ti >= 0.40 && f.distances.thumbPalm < 1.15) {
-        add("S", 0.89);
-      } else if (ti >= 0.48 && tm >= 0.50 && f.distances.thumbPalm < 0.95) {
+      // S: punho bem fechado (dedos totalmente enrolados) com polegar cruzado na frente dos dedos
+      const tightFist = f.index.curl < 0.75 && f.middle.curl < 0.60 && f.ring.curl < 0.55;
+      if (tightFist && (f.thumbAboveKnuckles || f.distances.thumbPalm < 0.45)) {
+        add("S", 0.90);
+      } else if (!f.thumbBetweenIndexMiddle && f.thumbAboveKnuckles && ti >= 0.40 && f.distances.thumbPalm < 1.15) {
+        add("S", 0.87);
+      } else if (!f.thumbBetweenIndexMiddle && ti >= 0.48 && tm >= 0.50 && f.distances.thumbPalm < 0.95 && f.middle.curl < 0.85) {
         add("S", 0.76);
+      }
+
+      // E: dedos curvados em garra sobre a palma (curl intermediário, mais aberto que S e mais fechado que C; distinto de O onde polegar toca indicador)
+      const clawCurledE = !f.thumbTouchingIndex
+        && f.index.curl >= 0.65 && f.index.curl < 1.50
+        && f.middle.curl >= 0.45 && f.middle.curl < 1.25
+        && f.ring.curl < 1.15
+        && !f.thumbAboveKnuckles
+        && tm < 0.75 && tr < 0.75;
+      if (clawCurledE || (!f.thumbTouchingIndex && !f.thumbBetweenIndexMiddle && ti < 0.48 && tm < 0.58 && tr < 0.80 && f.middle.curl >= 0.55)) {
+        add("E", 0.88);
+      }
+
+      // Fallback fechado para M / N (estilo alternativo / ASL) quando não é punho S nem garra E
+      if (!tightFist && !clawCurledE && !f.thumbBetweenIndexMiddle && f.thumbBelowPips) {
+        if (tm < 0.78 && tr < 0.95 && ti < 0.85) add("M", 0.78);
+        if (tm < 0.78 && tr >= 0.80 && ti < 0.85) add("N", 0.74);
       }
     }
   }
